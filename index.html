@@ -512,7 +512,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -654,6 +654,8 @@ EN_RE.push([/^Gagal menghapus: (.+)$/,'Failed to delete: $1']);
 EN_RE.push([/^Sesi, semua hitungan dan hasil akhirnya dihapus permanen, dan foto bukti dipindah ke tempat sampah Drive\. Data master tidak berubah\.$/,'The session, all its counts and its final results are deleted permanently, and proof photos are moved to the Drive trash. Master data is not changed.']);
 EN_RE.push([/^Gagal menyimpan: (.+)$/,'Failed to save: $1']);
 EN_RE.push([/^Kode disimpan sebagai Kode QR (\d) untuk (.+)$/,'Code saved as QR code $1 for $2']);
+EN_RE.push([/^Hanya yang sudah dihitung \((\d+) baris\)$/,'Only items already counted ($1 rows)']);
+EN_RE.push([/^Termasuk yang belum dihitung \((\d+) baris\)$/,'Including items not counted yet ($1 rows)']);
 EN_RE.push([/^Sesi selesai pada ([^.]+)\.$/,function(m){return 'Session finished on '+m[1]+'.'}]);
 /* ---- Aset: istilah tambahan + turunan otomatis dari istilah department/Hasil_Sesi ---- */
 (function(){
@@ -1840,20 +1842,39 @@ function csvSel(v){
   if(/^[=+\-@]/.test(s)&&isNaN(Number(s)))s="'"+s;
   return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 }
-function unduhCsv(){
+function pilihUnduh(){
+  var d=D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
+  var n=0,tot=0;d.rows.forEach(function(r){if(r.status==='Di luar cakupan')return;tot++;if(r.entri>0)n++});
+  var m=document.createElement('div');m.className='modal';m.id='dlgUnduh';
+  m.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Unduh hasil"><div style="padding:16px 16px 4px"><b style="font-size:16px">Unduh hasil</b></div><div style="padding:8px 16px 16px;display:flex;flex-direction:column;gap:10px">'+
+    '<button class="btn" type="button" data-u="scan" style="justify-content:flex-start;text-align:left;height:auto;padding:12px 14px;flex-direction:column;align-items:flex-start;gap:2px"><span style="display:flex;gap:8px;align-items:center">'+ic('download')+'<b>Hasil scan saja</b></span><small style="opacity:.9;font-weight:400">Hanya yang sudah dihitung ('+n+' baris)</small></button>'+
+    '<button class="btn ghost" type="button" data-u="semua" style="justify-content:flex-start;text-align:left;height:auto;padding:12px 14px;flex-direction:column;align-items:flex-start;gap:2px"><span style="display:flex;gap:8px;align-items:center">'+ic('download')+'<b>Semua</b></span><small style="color:var(--ink2);font-weight:400">Termasuk yang belum dihitung ('+tot+' baris)</small></button>'+
+    '<button class="btn ghost" type="button" data-u="batal">Batal</button></div></div>';
+  m.addEventListener('click',function(e){
+    var b=e.target.closest('[data-u]');
+    if(!b&&e.target!==m)return;
+    var u=b?b.getAttribute('data-u'):'batal';
+    m.remove();
+    if(u==='scan'||u==='semua')unduhCsv(u);
+  });
+  document.body.appendChild(m);
+  if(typeof terapkanBahasa==='function')terapkanBahasa(m);
+}
+function unduhCsv(mode){
   var d=D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
   var aset=d.sesi.jenis==='aset';
   var head=aset?['Kode_Aset','Nama_Aset','Kategori','Lokasi','Batch_Number','Jumlah_Sistem','Jumlah_Fisik','Selisih','Status','Aset_Baru','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya','Merek','Model','No_Seri']:['ID_Barang','Nama_Barang','Department','Satuan','Stok_Sistem','Stok_Fisik','Selisih','Status','Produk_Baru','Di_Luar_Stok','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya'];
   var lines=[head.map(trx).join(';')];
   d.rows.forEach(function(r){
     if(r.status==='Di luar cakupan')return;
+    if(mode==='scan'&&!(r.entri>0))return;
     if(aset){lines.push([r.id,r.nama,r.kategori,r.lok||'',r.batch||'',r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:'',r.merek||'',r.model||'',r.seri||''].map(csvSel).join(';'));return}
     lines.push([r.id,r.nama,r.kategori,r.satuan,r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.luar?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:''].map(csvSel).join(';'));
   });
   try{
     var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='hasil-'+d.sesi.id+'.csv';document.body.appendChild(a);a.click();
+    a.download='hasil-'+d.sesi.id+(mode==='scan'?'-scan':'-semua')+'.csv';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
   }catch(e){toast('Unduhan tidak didukung di halaman ini.')}
 }
@@ -2296,8 +2317,8 @@ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('ar
 if(LANG==='en')tTree(document.body);
 markTree(document.body);
 i18nStart();
-$('#btnCsv').addEventListener('click',unduhCsv);
-$('#btnHasilCsv').addEventListener('click',unduhCsv);
+$('#btnCsv').addEventListener('click',pilihUnduh);
+$('#btnHasilCsv').addEventListener('click',pilihUnduh);
 $('#btnHasilMuat').addEventListener('click',function(){D.q.then(loadDash)});
 $('#hasilSesi').addEventListener('change',function(e){D.dashId=e.target.value;lsSet('cc_dash',D.dashId);$('#dashSesi').value=D.dashId;selarasJenis();D.q.then(loadDash)});
 $('#formSesi').addEventListener('submit',function(e){e.preventDefault();buatSesi()});
