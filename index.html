@@ -981,6 +981,20 @@ function cari(q,semuaDept){
 }
 
 /* ---------- foto ---------- */
+/* Stempel waktu di pojok kanan bawah foto bukti: tanggal sesi + jam perangkat. */
+function stempelFoto(cx,w,h){
+  var BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],n=new Date(),p2=function(x){return (x<10?'0':'')+x};
+  var sj=D.sesi&&D.sesi.filter(function(x){return x.id===D.idSesi})[0];
+  var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(sj&&sj.tanggal||'');
+  var tgl=m?(m[3]+' '+BL[+m[2]-1]+' '+m[1]):(p2(n.getDate())+' '+BL[n.getMonth()]+' '+n.getFullYear());
+  var teks=tgl+'  '+p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());
+  var fs=Math.max(16,Math.round(Math.min(w,h)*0.045)),pad=Math.round(fs*0.45);
+  cx.font='600 '+fs+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+  cx.textBaseline='alphabetic';
+  var tw=cx.measureText(teks).width,bw=tw+pad*2,bh=fs+pad*2,x=w-bw-pad,y=h-bh-pad;
+  cx.fillStyle='rgba(0,0,0,0.55)';cx.fillRect(x,y,bw,bh);
+  cx.fillStyle='#fff';cx.fillText(teks,x+pad,y+pad+fs*0.82);
+}
 function kecilkanFoto(file){
   return new Promise(function(ok,no){
     var fr=new FileReader();
@@ -992,7 +1006,9 @@ function kecilkanFoto(file){
         var m=1280,s=Math.min(1,m/Math.max(img.naturalWidth,img.naturalHeight));
         var c=document.createElement('canvas');
         c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));
-        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        var cx=c.getContext('2d');
+        cx.drawImage(img,0,0,c.width,c.height);
+        try{stempelFoto(cx,c.width,c.height)}catch(e){}
         try{ok(c.toDataURL('image/jpeg',0.72))}catch(e){no(e)}
       };
       img.src=fr.result;
