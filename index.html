@@ -512,7 +512,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -1920,8 +1920,10 @@ function unduhCsv(mode){
       m.remove();
       if(b&&b.getAttribute('data-k')==='keluar'){
         keluar=true;
-        history.go(-2);
-        setTimeout(function(){try{window.close()}catch(x){}},300);
+        try{window.close()}catch(x){}
+        setTimeout(function(){history.go(-2)},250);
+        // Aplikasi terpasang tidak bisa menutup diri: mundur ke entri dasar supaya satu kali back lagi langsung keluar.
+        setTimeout(function(){history.go(-1);toast('Tekan tombol back sekali lagi untuk keluar.')},800);
       }
     });
     document.body.appendChild(m);
@@ -1937,14 +1939,19 @@ function unduhCsv(mode){
   }
   try{
     history.replaceState({cc:0},'');
-    // Chrome mengabaikan entri riwayat yang ditambah tanpa sentuhan pengguna, jadi pasang pelindung saat sentuhan pertama.
-    var terpasang=false;
-    function pasang(){if(terpasang)return;terpasang=true;history.pushState({cc:1},'');['pointerdown','keydown','touchstart'].forEach(function(t){document.removeEventListener(t,pasang,true)})}
-    ['pointerdown','keydown','touchstart'].forEach(function(t){document.addEventListener(t,pasang,true)});
-    window.addEventListener('popstate',function(){
-      if(!terpasang)return;
+    // Chrome (terutama di HP) mengabaikan entri riwayat yang ditambah tanpa sentuhan pengguna.
+    // Jadi pelindung dipasang, dan dipasang ulang, setiap kali layar disentuh (setelah jari diangkat).
+    function pastikan(){
       if(keluar)return;
-      history.pushState({cc:1},'');
+      var st=history.state;
+      if(!st||st.cc!==1)try{history.pushState({cc:1},'')}catch(e){}
+    }
+    ['click','pointerup','touchend','keydown'].forEach(function(t){document.addEventListener(t,pastikan,true)});
+    window.addEventListener('popstate',function(){
+      if(keluar)return;
+      var st=history.state;
+      if(st&&st.cc===1)return;          // bukan kembali ke dasar
+      pastikan();
       if(tutupDulu())return;
       dialog();
     });
