@@ -512,7 +512,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -1200,22 +1200,39 @@ function hapusEntri(i){
 }
 
 /* ---------- data ---------- */
+function terapkanRekap(r,id){
+  D.cakupan=r.cakupan;D.dasar={};
+  Object.keys(r.fisik||{}).forEach(function(k){D.dasar[k]={fisik:r.fisik[k]}});
+  D.log=(r.riwayat||[]).map(function(x){
+    return {t:x.t,itemId:x.itemId,nama:null,qty:x.jumlah,metode:x.metode,petugas:x.petugas,lokasi:x.lokasi,barcode:x.barcode,kondisi:x.kondisi,alasan:x.alasan,
+      st:'ok',serverId:x.id,idSesi:id,kind:(x.metode==='Produk baru'||x.metode==='Aset baru')?'baru':'scan'};
+  });
+  D.logExtra=Math.max(0,(r.jumlahRiwayat||0)-(r.riwayat||[]).length);
+  D.baseSiap=true;
+  var asetS=jenisSesi(id)==='aset';
+  $('#cakupan').textContent=D.cakupan?'Cakupan sesi ini: '+(asetS?'kategori ':'department ')+D.cakupan+'.':(asetS?'Cakupan sesi ini: semua kategori.':'Cakupan sesi ini: semua department.');
+  renderAll();
+}
+/* Data sesi: tampil seketika dari simpanan perangkat, lalu diganti data terbaru dari server. */
 function loadBase(){
   var id=D.idSesi;
   if(!id)return Promise.resolve();
+  var segar=false,qCache=null;
+  idbGet('rekap_'+id).then(function(c){
+    if(!c||segar||D.baseSiap||id!==D.idSesi)return;
+    terapkanRekap(c,id);qCache=D.q;
+  }).catch(noop);
   return rpc('rekap',D.kode,id).then(function(r){
+    segar=true;
     if(id!==D.idSesi)return;
-    D.cakupan=r.cakupan;D.dasar={};
-    Object.keys(r.fisik||{}).forEach(function(k){D.dasar[k]={fisik:r.fisik[k]}});
-    D.log=(r.riwayat||[]).map(function(x){
-      return {t:x.t,itemId:x.itemId,nama:null,qty:x.jumlah,metode:x.metode,petugas:x.petugas,lokasi:x.lokasi,barcode:x.barcode,kondisi:x.kondisi,alasan:x.alasan,
-        st:'ok',serverId:x.id,idSesi:id,kind:(x.metode==='Produk baru'||x.metode==='Aset baru')?'baru':'scan'};
-    });
-    D.baseSiap=true;
-    var asetS=jenisSesi(id)==='aset';
-    $('#cakupan').textContent=D.cakupan?'Cakupan sesi ini: '+(asetS?'kategori ':'department ')+D.cakupan+'.':(asetS?'Cakupan sesi ini: semua kategori.':'Cakupan sesi ini: semua department.');
-    renderAll();
-  }).catch(function(e){toast('Data sesi gagal dimuat: '+errText(e)+' Muat ulang halaman.')});
+    idbSet('rekap_'+id,r).catch(noop);
+    if(qCache&&qCache!==D.q)return;   // sudah ada hitungan baru dari sini: jangan timpa
+    terapkanRekap(r,id);
+  }).catch(function(e){
+    segar=true;
+    if(D.baseSiap&&id===D.idSesi){toast('Data sesi belum bisa diperbarui. Memakai data tersimpan.');return}
+    toast('Data sesi gagal dimuat: '+errText(e)+' Muat ulang halaman.');
+  });
 }
 function pakaiSesi(id){
   D.idSesi=id;lsSet('cc_sesi',id);selarasJenis();D.baseSiap=false;D.dasar={};D.log=[];renderLog();D.miss=null;renderMiss();resetLangkah();
@@ -1601,7 +1618,7 @@ function cocokLog(e,q){
 }
 function renderLog(){
   var box=$('#log'),q=D.cariLog.toLowerCase().trim();
-  $('#logJumlah').textContent=D.log.length?'('+D.log.length+' entri)':'';
+  $('#logJumlah').textContent=D.log.length?'('+(D.log.length+(D.logExtra||0))+' entri)':'';
   if(!D.log.length){box.innerHTML='<span class="hint">Belum ada hitungan di sesi ini.</span>';return}
   var T={wait:'Menyimpan',ok:'Tersimpan',err:'Gagal'};
   var daftar=[];
@@ -1723,13 +1740,21 @@ function loadDash(){
   var box=$('#dashBody');renderHasilTab();
   if(!D.sesi.length){box.innerHTML='<div class="card empty">'+ic('chart')+'<b>Belum ada sesi</b><span>Buat sesi di tab Sesi. Hasil stock opname akan tampil di sini.</span><button class="btn" type="button" data-goto="sesi">'+ic('plus')+'Ke tab Sesi</button></div>';D.dash=null;return Promise.resolve()}
   if(!D.dashId)return Promise.resolve();
-  var tok=++D.dashTok;
+  var tok=++D.dashTok,did=D.dashId,segar=false;
   box.innerHTML='<div class="card hint">Memuat hasil…</div>';
+  idbGet('dash_'+did).then(function(c){
+    if(!c||segar||tok!==D.dashTok)return;
+    D.dash=c;renderDash();renderHasilTab();
+  }).catch(noop);
   return rpc('dashboard',D.kode,D.dashId).then(function(r){
+    segar=true;
     if(tok!==D.dashTok)return;
+    idbSet('dash_'+did,r).catch(noop);
     D.dash=r;gantiSesi(r.sesi);renderDash();renderHasilTab();
   },function(e){
+    segar=true;
     if(tok!==D.dashTok)return;
+    if(D.dash&&D.dash.sesi&&D.dash.sesi.id===did){toast('Hasil belum bisa diperbarui. Memakai data tersimpan.');return}
     box.innerHTML='<div class="card err">'+esc(errText(e))+'</div>';
     $('#hasilBody').innerHTML='<div class="card err">'+esc(errText(e))+'</div>';
   });
@@ -1878,6 +1903,53 @@ function unduhCsv(mode){
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
   }catch(e){toast('Unduhan tidak didukung di halaman ini.')}
 }
+
+
+/* ---------- tombol back: minta konfirmasi sebelum keluar ---------- */
+(function(){
+  var keluar=false;
+  function dialog(){
+    if($('#dlgKeluar'))return;
+    var m=document.createElement('div');m.className='modal';m.id='dlgKeluar';
+    m.innerHTML='<div class="sheet" role="alertdialog" aria-modal="true" aria-label="Keluar dari aplikasi?"><div style="padding:18px 16px 4px"><b style="font-size:16px">Keluar dari aplikasi?</b></div>'+
+      '<div style="padding:4px 16px 16px;display:flex;flex-direction:column;gap:10px"><p class="hint" style="margin:0 0 4px">Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.</p>'+
+      '<button class="btn" type="button" data-k="tetap">Tetap di sini</button><button class="btn ghost" type="button" data-k="keluar">Keluar</button></div></div>';
+    m.addEventListener('click',function(e){
+      var b=e.target.closest('[data-k]');
+      if(!b&&e.target!==m)return;
+      m.remove();
+      if(b&&b.getAttribute('data-k')==='keluar'){
+        keluar=true;
+        history.go(-2);
+        setTimeout(function(){try{window.close()}catch(x){}},300);
+      }
+    });
+    document.body.appendChild(m);
+  }
+  function tutupDulu(){
+    var d=document.querySelector('#dlgUnduh');
+    if(d){d.remove();return true}
+    var pg=$('#pengaturan');
+    if(pg&&!pg.hidden){tutupPengaturan();return true}
+    var k=$('#kamPanel');
+    if(k&&!k.hidden){tutupKamera();return true}
+    return false;
+  }
+  try{
+    history.replaceState({cc:0},'');
+    // Chrome mengabaikan entri riwayat yang ditambah tanpa sentuhan pengguna, jadi pasang pelindung saat sentuhan pertama.
+    var terpasang=false;
+    function pasang(){if(terpasang)return;terpasang=true;history.pushState({cc:1},'');['pointerdown','keydown','touchstart'].forEach(function(t){document.removeEventListener(t,pasang,true)})}
+    ['pointerdown','keydown','touchstart'].forEach(function(t){document.addEventListener(t,pasang,true)});
+    window.addEventListener('popstate',function(){
+      if(!terpasang)return;
+      if(keluar)return;
+      history.pushState({cc:1},'');
+      if(tutupDulu())return;
+      dialog();
+    });
+  }catch(e){}
+})();
 
 /* ---------- tab Cek Stok ---------- */
 function renderCekHasil(list,title){
