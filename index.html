@@ -293,7 +293,10 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
 #lbFoto{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
 #lbFoto .lbtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;color:#fff}
 #lbFoto .lbtop b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lbFoto img{max-width:100%;max-height:78vh;border-radius:8px;object-fit:contain;touch-action:pinch-zoom}
+#lbFoto .lbbody{display:flex;align-items:center;justify-content:center;width:100%;min-height:120px}
+#lbFoto .lbcap{color:#fff;font-size:13px;text-align:center;opacity:.9;min-height:18px}
+#lbFoto .lbnav{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-size:14px}
+#lbFoto img{max-width:100%;max-height:70vh;border-radius:8px;object-fit:contain;touch-action:pinch-zoom}
 #lbFoto .lbmsg{color:#fff;font-size:14px;text-align:center}
 #lbFoto .lbmsg a{color:#fff;text-decoration:underline}
 #lbFoto button.lbx{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
@@ -527,7 +530,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -672,6 +675,8 @@ EN_RE.push([/^Kode disimpan sebagai Kode QR (\d) untuk (.+)$/,'Code saved as QR 
 EN_RE.push([/^Hanya yang sudah dihitung \((\d+) baris\)$/,'Only items already counted ($1 rows)']);
 EN_RE.push([/^Termasuk yang belum dihitung \((\d+) baris\)$/,'Including items not counted yet ($1 rows)']);
 EN_RE.push([/^Foto tidak bisa dimuat: (.+)$/,'Photo could not be loaded: $1']);
+EN_RE.push([/^Stok sistem:\s*(.*)$/,'System stock: $1']);
+EN_RE.push([/^Jumlah (\S+)$/,'Qty $1']);
 EN_RE.push([/^Sesi selesai pada ([^.]+)\.$/,function(m){return 'Session finished on '+m[1]+'.'}]);
 /* ---- Aset: istilah tambahan + turunan otomatis dari istilah department/Hasil_Sesi ---- */
 (function(){
@@ -1336,7 +1341,7 @@ function terapkanFormJenis(){
 }
 function terapkanBarang(d,j){
   var m=D.mst[j];
-  m.barang=d.barang.map(function(a){return {id:a[0],barcode1:a[1],barcode2:a[2],nama:a[3],kategori:a[5],satuan:a[6],lokasi:a[7]||'',batch:a[8]||'',merek:a[9]||'',model:a[10]||'',seri:a[11]||''}});
+  m.barang=d.barang.map(function(a){return {id:a[0],barcode1:a[1],barcode2:a[2],nama:a[3],stok:(a[4]===''||a[4]==null||isNaN(Number(a[4])))?null:Number(a[4]),kategori:a[5],satuan:a[6],lokasi:a[7]||'',batch:a[8]||'',merek:a[9]||'',model:a[10]||'',seri:a[11]||''}});
   m.kategori=d.kategori||[];m.siap=true;m.err='';
   if(j===D.jenisAktif)aktifkanJenis(j);
   isiCakupan();
@@ -1606,7 +1611,8 @@ function renderLangkah(){
       '<div class="meta"><span class="mono">'+esc(it.id)+'</span><span>'+esc(it.kategori)+'</span><span>Dikenali lewat: '+esc(D.sel.metode)+(D.sel.scanned?' · <b class="mono" style="color:var(--ink);font-weight:600">'+esc(D.sel.scanned)+'</b>':'')+'</span></div>'+
       (D.jenisAktif==='aset'&&(it.lokasi||it.batch)?'<div class="meta">'+(it.lokasi?'<span>Lokasi: '+esc(it.lokasi)+'</span>':'')+(it.batch?'<span>Batch: '+esc(it.batch)+'</span>':'')+'</div>':'')+elekMeta(it)+(D.jenisAktif==='aset'&&adaElek(it.kategori)&&!(it.merek&&it.model&&it.seri)?'<div class="meta"><span style="color:var(--accent);font-weight:600">Data elektronik belum lengkap (Merek/Model/No seri). Lengkapi di Master_Aset.</span></div>':'')+
       (D.jenisAktif==='aset'?'<div class="meta"><button class="btn ghost sm" id="btnEditAset" type="button">'+ic('edit')+'Edit data aset</button></div>':'')+
-      '<div class="meta">Sudah dihitung sesi ini: <b id="totalDihitung">'+fmt((D.dasar[it.id]||{}).fisik||0)+'</b> '+esc(it.satuan)+'</div></div></div>'+
+      '<div class="meta">Sudah dihitung sesi ini: <b id="totalDihitung">'+fmt((D.dasar[it.id]||{}).fisik||0)+'</b> '+esc(it.satuan)+'</div>'+
+      (it.stok!=null?'<div class="meta">Stok sistem: <b id="stokSistem">'+fmt(it.stok)+'</b> '+esc(it.satuan)+'</div>':'')+'</div></div>'+
       stepFoto(D.jenisAktif==='aset'?'2. Foto bukti aset':'2. Foto bukti barang')+
       '<div class="stepbox"><div class="stephead">'+ic('list')+'3. Isi jumlah dan kondisi</div>'+kondHtml(it.satuan)+'</div>'+
       '<div class="acts"><button class="btn" id="btnSimpan" type="button" disabled>'+ic('check')+'<span>Simpan hitungan</span></button><button class="btn ghost" id="btnBatalLangkah" type="button">'+ic('x')+'Batal</button></div></div>';
@@ -1889,7 +1895,7 @@ function renderDashTabel(){
     f.map(function(r){
       var cls=r.status==='Belum dihitung'?'Belum':r.status;
       var it=D.byId[r.id]||{};
-      return '<tr><td><div class="nm">'+esc(r.nama)+(r.baru?' <span class="chip c-Baru">Baru</span>':'')+(r.luar&&!r.baru?' <span class="chip c-Luar">Di luar stok</span>':'')+'</div><div class="meta"><span class="chip c-'+cls+'">'+esc(r.status)+'</span>'+konChips(r.kon)+'<span class="mono">'+esc(r.id)+'</span>'+(it.barcode1||it.barcode2?'<span class="mono">'+esc([it.barcode1,it.barcode2].filter(Boolean).join(' / '))+'</span>':'')+(d.sesi.jenis==='aset'?(r.lok?'<span>Lokasi: '+esc(r.lok)+'</span>':'')+(r.batch?'<span>Batch: '+esc(r.batch)+'</span>':'')+(r.merek?'<span>Merek: '+esc(r.merek)+'</span>':'')+(r.model?'<span>Model: '+esc(r.model)+'</span>':'')+(r.seri?'<span>No seri: '+esc(r.seri)+'</span>':''):'<span>'+esc(r.satuan)+'</span>')+(bukaFoto(r.foto)?'<button class="lnk" type="button" data-foto="'+esc(r.foto)+'" data-nm="'+esc(r.nama)+'">'+ic('image')+'Foto</button>':'')+'</div></td>'+
+      return '<tr><td><div class="nm">'+esc(r.nama)+(r.baru?' <span class="chip c-Baru">Baru</span>':'')+(r.luar&&!r.baru?' <span class="chip c-Luar">Di luar stok</span>':'')+'</div><div class="meta"><span class="chip c-'+cls+'">'+esc(r.status)+'</span>'+konChips(r.kon)+'<span class="mono">'+esc(r.id)+'</span>'+(it.barcode1||it.barcode2?'<span class="mono">'+esc([it.barcode1,it.barcode2].filter(Boolean).join(' / '))+'</span>':'')+(d.sesi.jenis==='aset'?(r.lok?'<span>Lokasi: '+esc(r.lok)+'</span>':'')+(r.batch?'<span>Batch: '+esc(r.batch)+'</span>':'')+(r.merek?'<span>Merek: '+esc(r.merek)+'</span>':'')+(r.model?'<span>Model: '+esc(r.model)+'</span>':'')+(r.seri?'<span>No seri: '+esc(r.seri)+'</span>':''):'<span>'+esc(r.satuan)+'</span>')+(bukaFoto(r.foto)?'<button class="lnk" type="button" data-foto="'+esc(r.id)+'" data-nm="'+esc(r.nama)+'">'+ic('image')+'Foto'+(fotoList(r).length>1?' ('+fotoList(r).length+')':'')+'</button>':'')+'</div></td>'+
         '<td class="n">'+fmt(r.stok)+'</td><td class="n">'+fmt(r.fisik)+'</td>'+
         '<td class="n"><b>'+sgn(r.sel)+'</b></td></tr>';
     }).join('')+'</tbody></table></div>'+(tot>500?'<p class="hint">Menampilkan 500 dari '+tot+' barang. Gunakan filter atau pencarian.</p>':''):'<p class="hint">Tidak ada data untuk filter ini.</p>';
@@ -1941,24 +1947,58 @@ function unduhCsv(mode){
 
 /* ---------- pratinjau foto di dalam aplikasi ---------- */
 var fotoCache={};
+function fotoList(r){
+  var l=(r.fotos||[]).filter(function(x){return bukaFoto(x.u)});
+  if(!l.length&&bukaFoto(r.foto))l=[{u:r.foto}];
+  return l;
+}
 function tutupLb(){var l=$('#lbFoto');if(l)l.remove()}
-function lihatFoto(url,nama){
+function lihatFoto(id,nama){
+  var row=D.dash&&D.dash.rows.filter(function(r){return r.id===id})[0];
+  var list=row?fotoList(row):[];
+  if(!list.length)return;
   tutupLb();
+  var i=list.length-1;                       // mulai dari foto terbaru
   var l=document.createElement('div');l.id='lbFoto';l.setAttribute('role','dialog');l.setAttribute('aria-modal','true');
-  l.innerHTML='<div class="lbtop"><b>'+esc(nama||'Foto bukti')+'</b><button class="lbx" type="button" data-lb="x">Tutup</button></div><div class="lbmsg" id="lbMsg">Memuat foto…</div>';
-  l.addEventListener('click',function(e){if(e.target===l||e.target.closest('[data-lb=x]'))tutupLb()});
+  l.innerHTML='<div class="lbtop"><b>'+esc(nama||'Foto bukti')+'</b><button class="lbx" type="button" data-lb="x">Tutup</button></div>'+
+    '<div id="lbBody" class="lbbody"></div>'+
+    '<div class="lbcap" id="lbCap"></div>'+
+    (list.length>1?'<div class="lbnav"><button class="lbx" type="button" data-lb="p">&lsaquo; Sebelumnya</button><span id="lbNo"></span><button class="lbx" type="button" data-lb="n">Berikutnya &rsaquo;</button></div>':'');
   document.body.appendChild(l);
-  function tampil(src){
-    if(!$('#lbFoto')||$('#lbFoto')!==l)return;
-    var im=new Image();im.alt='Foto bukti '+(nama||'');im.src=src;
-    var m=$('#lbMsg');if(m)m.replaceWith(im);
+  var tok=0;
+  function tampil(n){
+    i=(n+list.length)%list.length;var it=list[i],my=++tok;
+    var cap=[it.l,it.t,it.p,it.q!=null?'Jumlah '+fmt(it.q):''].filter(Boolean).map(esc).join(' · ');
+    var c=$('#lbCap');if(c)c.innerHTML=cap;
+    var no=$('#lbNo');if(no)no.textContent=(i+1)+' / '+list.length;
+    var bd=$('#lbBody');if(!bd)return;
+    bd.innerHTML='<div class="lbmsg">Memuat foto…</div>';
+    function pasang(src){
+      if(my!==tok||$('#lbFoto')!==l)return;
+      var im=new Image();im.alt='Foto bukti '+(nama||'');im.src=src;bd.innerHTML='';bd.appendChild(im);
+    }
+    if(fotoCache[it.u]){pasang(fotoCache[it.u]);return}
+    D.q.then(function(){return rpc('ambilFoto',D.kode,{idSesi:D.dashId,url:it.u})}).then(function(r){
+      fotoCache[it.u]=r.data;pasang(r.data);
+    },function(e){
+      if(my!==tok||$('#lbFoto')!==l)return;
+      bd.innerHTML='<div class="lbmsg">Foto tidak bisa dimuat: '+esc(errText(e))+'<br><br><a href="'+esc(it.u)+'" target="_blank" rel="noopener noreferrer">Buka di Drive</a></div>';
+    });
   }
-  if(fotoCache[url]){tampil(fotoCache[url]);return}
-  D.q.then(function(){return rpc('ambilFoto',D.kode,{idSesi:D.dashId,url:url})}).then(function(r){
-    fotoCache[url]=r.data;tampil(r.data);
-  },function(e){
-    var m=$('#lbMsg');if(m&&$('#lbFoto')===l)m.innerHTML='Foto tidak bisa dimuat: '+esc(errText(e))+'<br><br><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Buka di Drive</a>';
+  l.addEventListener('click',function(e){
+    var b=e.target.closest('[data-lb]');
+    if(b){var k=b.getAttribute('data-lb');if(k==='x')tutupLb();else tampil(i+(k==='n'?1:-1));return}
+    if(e.target===l)tutupLb();
   });
+  var x0=null;
+  l.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+  l.addEventListener('touchend',function(e){
+    if(x0==null||list.length<2)return;
+    var dx=(e.changedTouches[0]||{}).clientX-x0;x0=null;
+    if(Math.abs(dx)>60)tampil(i+(dx<0?1:-1));
+  },{passive:true});
+  l._tampil=tampil;l._geser=function(d){tampil(i+d)};
+  tampil(i);
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('[data-foto]');
@@ -2376,7 +2416,8 @@ $('#btnKeluar').addEventListener('click',keluar);
 $('#btnPengaturan').addEventListener('click',bukaPengaturan);
 $('#pgTutup').addEventListener('click',tutupPengaturan);
 $('#pengaturan').addEventListener('click',function(e){if(e.target===this)tutupPengaturan()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('#lbFoto'))tutupLb();else if(!$('#pengaturan').hidden)tutupPengaturan()}});
+document.addEventListener('keydown',function(e){if(($('#lbFoto'))&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){$('#lbFoto')._geser(e.key==='ArrowRight'?1:-1);return}
+  if(e.key==='Escape'){if($('#lbFoto'))tutupLb();else if(!$('#pengaturan').hidden)tutupPengaturan()}});
 $('#formPengguna').addEventListener('submit',function(e){
   e.preventDefault();var u=$('#pgUser').value.trim(),p=$('#pgPw').value,p2=$('#pgPw2').value;
   var m=!u?'Isi username.':cekPassword(p,p2);
