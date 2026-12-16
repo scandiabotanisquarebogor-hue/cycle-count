@@ -95,6 +95,12 @@ body.auth .authcard{margin-top:min(12vh,110px)}
 .sheetbody section{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px}
 .sheetbody h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px}
 .sheetbody h3 .ic{color:var(--accent)}
+.pgd>summary{cursor:pointer;list-style:none;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;min-height:32px}
+.pgd>summary::-webkit-details-marker{display:none}
+.pgd>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);transition:transform .15s}
+.pgd[open]>summary::after{transform:rotate(-135deg)}
+.pgd>summary .ic{color:var(--accent)}
+.pgbody{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .sheetbody form{display:flex;flex-direction:column;gap:10px}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .lrow:last-child{border-bottom:0}
@@ -492,8 +498,7 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
   <div class="sheet">
     <div class="sheethead"><h2 id="pgJudul"><i data-ic="settings"></i>Pengaturan</h2><button class="ibtn" id="pgTutup" type="button" aria-label="Tutup"><i data-ic="x"></i></button></div>
     <div class="sheetbody">
-      <section>
-        <h3><i data-ic="users"></i>Akun pengguna</h3>
+      <section><details class="pgd"><summary><i data-ic="users"></i>Akun pengguna</summary><div class="pgbody">
         <p class="hint" style="margin:0">Nama akun yang sedang login otomatis menjadi nama petugas pada setiap hitungan.</p>
         <div id="pgPengguna"></div>
         <form id="formPengguna">
@@ -505,9 +510,8 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
           <p id="pgPesan" class="hint" role="alert" aria-live="assertive" style="margin:0" hidden></p>
           <div class="lacts"><button class="btn" id="pgSimpanAkun" type="submit"><i data-ic="plus"></i>Tambah akun</button><button class="btn ghost" id="pgBatalReset" type="button" hidden>Batal</button></div>
         </form>
-      </section>
-      <section id="pgLokSec">
-        <h3><i data-ic="pin"></i>Daftar lokasi</h3>
+      </div></details></section>
+      <section id="pgLokSec"><details class="pgd"><summary><i data-ic="pin"></i>Daftar lokasi</summary><div class="pgbody">
         <p class="hint" style="margin:0">Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.</p>
         <div id="pgLokasi"></div>
         <form id="formLok" style="display:flex;gap:8px;align-items:center">
@@ -515,7 +519,17 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
           <button class="btn" type="submit"><i data-ic="plus"></i>Tambah</button>
         </form>
         <p id="pgLokPesan" class="hint" role="alert" style="margin:0" hidden></p>
-      </section>
+      </div></details></section>
+      <section id="pgStSec"><details class="pgd"><summary><i data-ic="camera"></i>Time stamp foto</summary><div class="pgbody">
+        <p class="hint" style="margin:0">Tulisan di pojok kanan bawah foto bukti.</p>
+        <label class="chk"><input type="checkbox" id="stAktif"><span>Aktifkan time stamp</span></label>
+        <div id="stOpsi" style="display:flex;flex-direction:column;gap:8px;padding-left:4px">
+          <label class="chk"><input type="checkbox" id="stLokasi"><span>Lokasi</span></label>
+          <label class="chk"><input type="checkbox" id="stTanggal"><span>Tanggal / Bulan / Tahun</span></label>
+          <label class="chk"><input type="checkbox" id="stJam"><span>Jam</span></label>
+        </div>
+        <p id="stPesan" class="hint" role="alert" style="margin:0" hidden></p>
+      </div></details></section>
     </div>
   </div>
 </div>
@@ -540,7 +554,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Time stamp foto':'Photo time stamp','Tulisan di pojok kanan bawah foto bukti.':'Text at the bottom-right of proof photos.','Aktifkan time stamp':'Enable time stamp','Tanggal / Bulan / Tahun':'Day / Month / Year','Jam':'Time','Tersimpan.':'Saved.','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -1013,18 +1027,34 @@ function cari(q,semuaDept){
 
 /* ---------- foto ---------- */
 /* Stempel waktu di pojok kanan bawah foto bukti: tanggal sesi + jam perangkat. */
+var STP={aktif:true,lokasi:false,tanggal:true,jam:true};
+function terapkanStempel(o){
+  if(!o)return;STP={aktif:!!o.aktif,lokasi:!!o.lokasi,tanggal:!!o.tanggal,jam:!!o.jam};
+  try{lsSet('cc_stempel',JSON.stringify(STP))}catch(e){}
+  if($('#stAktif')){$('#stAktif').checked=STP.aktif;$('#stLokasi').checked=STP.lokasi;$('#stTanggal').checked=STP.tanggal;$('#stJam').checked=STP.jam;
+    ['stLokasi','stTanggal','stJam'].forEach(function(i){$('#'+i).disabled=!STP.aktif})}
+}
 function stempelFoto(cx,w,h){
+  if(!STP.aktif)return;
   var BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],n=new Date(),p2=function(x){return (x<10?'0':'')+x};
   var sj=D.sesi&&D.sesi.filter(function(x){return x.id===D.idSesi})[0];
   var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(sj&&sj.tanggal||'');
   var tgl=m?(m[3]+' '+BL[+m[2]-1]+' '+m[1]):(p2(n.getDate())+' '+BL[n.getMonth()]+' '+n.getFullYear());
-  var teks=tgl+'  '+p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());
-  var fs=Math.max(16,Math.round(Math.min(w,h)*0.045)),pad=Math.round(fs*0.45);
+  var jam=p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());
+  var baris=[];
+  if(STP.lokasi){var lk=lokasiVal().replace(/^Lainnya:\s*/,'');if(lk)baris.push(lk)}
+  var wk=[STP.tanggal?tgl:'',STP.jam?jam:''].filter(Boolean).join('  ');
+  if(wk)baris.push(wk);
+  if(!baris.length)return;
+  var fs=Math.max(16,Math.round(Math.min(w,h)*0.045)),pad=Math.round(fs*0.45),lh=Math.round(fs*1.25);
   cx.font='600 '+fs+'px system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
   cx.textBaseline='alphabetic';
-  var tw=cx.measureText(teks).width,bw=tw+pad*2,bh=fs+pad*2,x=w-bw-pad,y=h-bh-pad;
+  var tw=0;baris.forEach(function(t){tw=Math.max(tw,cx.measureText(t).width)});
+  var bw=tw+pad*2,bh=lh*(baris.length-1)+fs+pad*2,x=w-bw-pad,y=h-bh-pad;
   cx.fillStyle='rgba(0,0,0,0.55)';cx.fillRect(x,y,bw,bh);
-  cx.fillStyle='#fff';cx.fillText(teks,x+pad,y+pad+fs*0.82);
+  cx.fillStyle='#fff';cx.textAlign='right';
+  baris.forEach(function(t,i){cx.fillText(t,w-pad*2,y+pad+fs*0.82+i*lh)});
+  cx.textAlign='left';
 }
 function kecilkanFoto(file){
   return new Promise(function(ok,no){
@@ -1444,10 +1474,11 @@ function start(){
   }
   if(cache&&cache.length&&D.user){D.fotoWajib=lsGet('cc_foto')!=='0';applyAuthUI();tampilApp(cache)}
   try{var lc=JSON.parse(lsGet('cc_lokdaftar')||'null');if(lc)isiLokasi(lc)}catch(e){}
+  try{var sc=JSON.parse(lsGet('cc_stempel')||'null');if(sc)terapkanStempel(sc)}catch(e){}
   muatBarang();
   rpc('mulaiCepat',D.kode).then(function(d){
     D.fotoWajib=d.fotoWajib!==false;lsSet('cc_foto',D.fotoWajib?'1':'0');
-    D.user=d.user;if(d.lokasi)isiLokasi(d.lokasi);
+    D.user=d.user;if(d.lokasi)isiLokasi(d.lokasi);if(d.stempel)terapkanStempel(d.stempel);
     lsSet('cc_ok','1');lsSet('cc_user',JSON.stringify(d.user));
     applyAuthUI();
     tampilApp(d.sesi);
@@ -2577,6 +2608,15 @@ $('#btnHasilCsv').addEventListener('click',pilihUnduh);
 $('#btnHasilMuat').addEventListener('click',function(){D.q.then(loadDash)});
 $('#hasilSesi').addEventListener('change',function(e){D.dashId=e.target.value;lsSet('cc_dash',D.dashId);$('#dashSesi').value=D.dashId;selarasJenis();D.q.then(loadDash)});
 $('#formSesi').addEventListener('submit',function(e){e.preventDefault();buatSesi()});
+terapkanStempel(STP);
+['stAktif','stLokasi','stTanggal','stJam'].forEach(function(id){
+  $('#'+id).addEventListener('change',function(){
+    var o={aktif:$('#stAktif').checked,lokasi:$('#stLokasi').checked,tanggal:$('#stTanggal').checked,jam:$('#stJam').checked};
+    var p=$('#stPesan');p.hidden=false;p.className='hint pesan-ok';p.textContent='Menyimpan…';
+    terapkanStempel(o);
+    D.q=D.q.then(function(){return rpc('simpanStempel',D.kode,o)}).then(function(r){terapkanStempel(r.stempel);p.textContent='Tersimpan.'},function(e){p.className='hint pesan-err';p.textContent=errText(e)});
+  });
+});
 $('#formLok').addEventListener('submit',function(e){
   e.preventDefault();
   var inp=$('#pgLokBaru'),t=inp.value.trim().replace(/\s+/g,' ');
