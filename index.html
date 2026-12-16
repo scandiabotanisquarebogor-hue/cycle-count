@@ -1913,13 +1913,14 @@ function pilihUnduh(){
 function unduhCsv(mode){
   var d=D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
   var aset=d.sesi.jenis==='aset';
-  var head=aset?['Kode_Aset','Nama_Aset','Kategori','Lokasi','Batch_Number','Jumlah_Sistem','Jumlah_Fisik','Selisih','Status','Aset_Baru','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya','Merek','Model','No_Seri']:['ID_Barang','Nama_Barang','Department','Satuan','Stok_Sistem','Stok_Fisik','Selisih','Status','Produk_Baru','Di_Luar_Stok','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya'];
+  var head=aset?['Kode_Aset','Nama_Aset','Kategori','Lokasi','Batch_Number','Jumlah_Sistem','Jumlah_Fisik','Selisih','Status','Aset_Baru','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya','Merek','Model','No_Seri']:['Barcode_1','Nama_Barang','Department','Satuan','Stok_Sistem','Stok_Fisik','Selisih','Status','Produk_Baru','Di_Luar_Stok','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya'];
   var lines=[head.map(trx).join(';')];
   d.rows.forEach(function(r){
     if(r.status==='Di luar cakupan')return;
     if(mode==='scan'&&!(r.entri>0))return;
     if(aset){lines.push([r.id,r.nama,r.kategori,r.lok||'',r.batch||'',r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:'',r.merek||'',r.model||'',r.seri||''].map(csvSel).join(';'));return}
-    lines.push([r.id,r.nama,r.kategori,r.satuan,r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.luar?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:''].map(csvSel).join(';'));
+    var bi=D.byId[r.id]||{};
+    lines.push([bi.barcode1||r.id,r.nama,r.kategori,r.satuan,r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.luar?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:''].map(csvSel).join(';'));
   });
   try{
     var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
