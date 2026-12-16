@@ -164,6 +164,9 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--bad)}
 .scanbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .scanbtns .btn{width:100%;min-height:46px}
 .scanbtns .main{grid-column:1/-1;min-height:54px;font-size:16px}
+#hitungIsi .scanbtns{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#hitungIsi .scanbtns .btn,#hitungIsi .scanbtns .main{grid-column:auto;flex-direction:column;gap:3px;min-height:56px;padding:6px 4px;font-size:12.5px;line-height:1.15;text-align:center;white-space:normal}
+#hitungIsi .scanbtns .btn .ic{width:20px;height:20px}
 .sep{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:var(--ink2);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line)}
 .fgap{margin-top:14px}
@@ -177,9 +180,13 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--bad)}
 #kamPanel{margin-top:10px}
 #reader,#readerCek{position:relative}
 #readerCek{overflow:hidden;border-radius:10px;background:#000;min-height:120px}
-#reader video,#readerCek video{width:100%;display:block;max-height:60vh;object-fit:cover}
-.scanguide{position:absolute;left:8%;right:8%;top:28%;bottom:28%;border:2px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.28)}
-.scanguide.ketat{left:12%;right:12%;top:38%;bottom:38%}
+#reader video,#readerCek video{width:100%;height:100%;display:block;object-fit:cover}
+/* jendela kamera hanya seukuran kotak scan */
+#reader,#readerCek{height:150px;min-height:0}
+body[data-sm=k] #reader,body[data-sm=k] #readerCek{height:112px}
+body[data-j=aset] #reader{height:auto;aspect-ratio:1/1;max-width:300px}
+.scanguide{position:absolute;left:6px;right:6px;top:6px;bottom:6px;border:2px solid rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
+.scanguide.ketat{left:12%;right:12%}
 .scanmode{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 8px;font-size:13px;color:var(--ink2)}
 .scanmode .seg2{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .scanmode>span{font-size:12px;white-space:nowrap}
@@ -191,7 +198,7 @@ body[data-j=aset] .scanguide,body[data-j=aset] .scanmode>span,body[data-j=aset] 
 .scanmode button[data-sm][aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
 .scanguide i{position:absolute;left:6px;right:6px;top:50%;height:2px;background:#ff4d4d;box-shadow:0 0 6px #ff4d4d;animation:sg 1.4s ease-in-out infinite alternate}
 @keyframes sg{from{top:18%}to{top:82%}}
-#reader{width:100%;max-width:440px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000;min-height:120px}
+#reader{width:100%;max-width:440px;margin:0 auto;border-radius:10px;overflow:hidden;background:#000}
 .hit{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;background:var(--soft);border-radius:10px;padding:12px 14px}
 .hinfo{min-width:0;flex:1 1 220px}
 .nm{font-weight:700;overflow-wrap:anywhere}
@@ -2130,6 +2137,7 @@ var SCANMODE='n';try{SCANMODE=localStorage.getItem('cc_scan')==='k'?'k':'n'}catc
 function terapkanModeScan(){
   [].forEach.call(document.querySelectorAll('.scanmode button[data-sm]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-sm')===SCANMODE))});
   [].forEach.call(document.querySelectorAll('.scanguide'),function(g){g.classList.toggle('ketat',SCANMODE==='k')});
+  document.body.setAttribute('data-sm',SCANMODE);
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('.scanmode button[data-sm]');if(!b)return;
