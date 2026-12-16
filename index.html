@@ -280,8 +280,16 @@ td:first-child{min-width:120px}
 .mini i{display:block;height:100%;background:var(--good)}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .toolbar input{max-width:240px;min-height:38px}
-a.lnk{color:var(--accent);display:inline-flex;align-items:center;gap:4px;font-weight:600;text-decoration:none}
-a.lnk .ic{width:15px;height:15px}
+button.lnk{background:none;border:0;padding:0;font:inherit;cursor:pointer;min-height:24px}
+a.lnk,button.lnk{color:var(--accent);display:inline-flex;align-items:center;gap:4px;font-weight:600;text-decoration:none}
+a.lnk .ic,button.lnk .ic{width:15px;height:15px}
+#lbFoto{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;gap:10px}
+#lbFoto .lbtop{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;color:#fff}
+#lbFoto .lbtop b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbFoto img{max-width:100%;max-height:78vh;border-radius:8px;object-fit:contain;touch-action:pinch-zoom}
+#lbFoto .lbmsg{color:#fff;font-size:14px;text-align:center}
+#lbFoto .lbmsg a{color:#fff;text-decoration:underline}
+#lbFoto button.lbx{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
 .err{color:var(--bad)}
 
 /* sesi */
@@ -512,7 +520,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -656,6 +664,7 @@ EN_RE.push([/^Gagal menyimpan: (.+)$/,'Failed to save: $1']);
 EN_RE.push([/^Kode disimpan sebagai Kode QR (\d) untuk (.+)$/,'Code saved as QR code $1 for $2']);
 EN_RE.push([/^Hanya yang sudah dihitung \((\d+) baris\)$/,'Only items already counted ($1 rows)']);
 EN_RE.push([/^Termasuk yang belum dihitung \((\d+) baris\)$/,'Including items not counted yet ($1 rows)']);
+EN_RE.push([/^Foto tidak bisa dimuat: (.+)$/,'Photo could not be loaded: $1']);
 EN_RE.push([/^Sesi selesai pada ([^.]+)\.$/,function(m){return 'Session finished on '+m[1]+'.'}]);
 /* ---- Aset: istilah tambahan + turunan otomatis dari istilah department/Hasil_Sesi ---- */
 (function(){
@@ -1873,7 +1882,7 @@ function renderDashTabel(){
     f.map(function(r){
       var cls=r.status==='Belum dihitung'?'Belum':r.status;
       var it=D.byId[r.id]||{};
-      return '<tr><td><div class="nm">'+esc(r.nama)+(r.baru?' <span class="chip c-Baru">Baru</span>':'')+(r.luar&&!r.baru?' <span class="chip c-Luar">Di luar stok</span>':'')+'</div><div class="meta"><span class="chip c-'+cls+'">'+esc(r.status)+'</span>'+konChips(r.kon)+'<span class="mono">'+esc(r.id)+'</span>'+(it.barcode1||it.barcode2?'<span class="mono">'+esc([it.barcode1,it.barcode2].filter(Boolean).join(' / '))+'</span>':'')+(d.sesi.jenis==='aset'?(r.lok?'<span>Lokasi: '+esc(r.lok)+'</span>':'')+(r.batch?'<span>Batch: '+esc(r.batch)+'</span>':'')+(r.merek?'<span>Merek: '+esc(r.merek)+'</span>':'')+(r.model?'<span>Model: '+esc(r.model)+'</span>':'')+(r.seri?'<span>No seri: '+esc(r.seri)+'</span>':''):'<span>'+esc(r.satuan)+'</span>')+(bukaFoto(r.foto)?'<a class="lnk" href="'+esc(r.foto)+'" target="_blank" rel="noopener noreferrer">'+ic('link')+'Foto</a>':'')+'</div></td>'+
+      return '<tr><td><div class="nm">'+esc(r.nama)+(r.baru?' <span class="chip c-Baru">Baru</span>':'')+(r.luar&&!r.baru?' <span class="chip c-Luar">Di luar stok</span>':'')+'</div><div class="meta"><span class="chip c-'+cls+'">'+esc(r.status)+'</span>'+konChips(r.kon)+'<span class="mono">'+esc(r.id)+'</span>'+(it.barcode1||it.barcode2?'<span class="mono">'+esc([it.barcode1,it.barcode2].filter(Boolean).join(' / '))+'</span>':'')+(d.sesi.jenis==='aset'?(r.lok?'<span>Lokasi: '+esc(r.lok)+'</span>':'')+(r.batch?'<span>Batch: '+esc(r.batch)+'</span>':'')+(r.merek?'<span>Merek: '+esc(r.merek)+'</span>':'')+(r.model?'<span>Model: '+esc(r.model)+'</span>':'')+(r.seri?'<span>No seri: '+esc(r.seri)+'</span>':''):'<span>'+esc(r.satuan)+'</span>')+(bukaFoto(r.foto)?'<button class="lnk" type="button" data-foto="'+esc(r.foto)+'" data-nm="'+esc(r.nama)+'">'+ic('image')+'Foto</button>':'')+'</div></td>'+
         '<td class="n">'+fmt(r.stok)+'</td><td class="n">'+fmt(r.fisik)+'</td>'+
         '<td class="n"><b>'+sgn(r.sel)+'</b></td></tr>';
     }).join('')+'</tbody></table></div>'+(tot>500?'<p class="hint">Menampilkan 500 dari '+tot+' barang. Gunakan filter atau pencarian.</p>':''):'<p class="hint">Tidak ada data untuk filter ini.</p>';
@@ -1921,6 +1930,33 @@ function unduhCsv(mode){
 }
 
 
+
+/* ---------- pratinjau foto di dalam aplikasi ---------- */
+var fotoCache={};
+function tutupLb(){var l=$('#lbFoto');if(l)l.remove()}
+function lihatFoto(url,nama){
+  tutupLb();
+  var l=document.createElement('div');l.id='lbFoto';l.setAttribute('role','dialog');l.setAttribute('aria-modal','true');
+  l.innerHTML='<div class="lbtop"><b>'+esc(nama||'Foto bukti')+'</b><button class="lbx" type="button" data-lb="x">Tutup</button></div><div class="lbmsg" id="lbMsg">Memuat foto…</div>';
+  l.addEventListener('click',function(e){if(e.target===l||e.target.closest('[data-lb=x]'))tutupLb()});
+  document.body.appendChild(l);
+  function tampil(src){
+    if(!$('#lbFoto')||$('#lbFoto')!==l)return;
+    var im=new Image();im.alt='Foto bukti '+(nama||'');im.src=src;
+    var m=$('#lbMsg');if(m)m.replaceWith(im);
+  }
+  if(fotoCache[url]){tampil(fotoCache[url]);return}
+  D.q.then(function(){return rpc('ambilFoto',D.kode,{idSesi:D.dashId,url:url})}).then(function(r){
+    fotoCache[url]=r.data;tampil(r.data);
+  },function(e){
+    var m=$('#lbMsg');if(m&&$('#lbFoto')===l)m.innerHTML='Foto tidak bisa dimuat: '+esc(errText(e))+'<br><br><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Buka di Drive</a>';
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('[data-foto]');
+  if(b){e.preventDefault();lihatFoto(b.getAttribute('data-foto'),b.getAttribute('data-nm'))}
+});
+
 /* ---------- tombol back: minta konfirmasi sebelum keluar ---------- */
 (function(){
   var keluar=false;
@@ -1947,6 +1983,7 @@ function unduhCsv(mode){
   function tutupDulu(){
     var d=document.querySelector('#dlgUnduh');
     if(d){d.remove();return true}
+    if($('#lbFoto')){tutupLb();return true}
     var pg=$('#pengaturan');
     if(pg&&!pg.hidden){tutupPengaturan();return true}
     var k=$('#kamPanel');
@@ -2330,7 +2367,7 @@ $('#btnKeluar').addEventListener('click',keluar);
 $('#btnPengaturan').addEventListener('click',bukaPengaturan);
 $('#pgTutup').addEventListener('click',tutupPengaturan);
 $('#pengaturan').addEventListener('click',function(e){if(e.target===this)tutupPengaturan()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#pengaturan').hidden)tutupPengaturan()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('#lbFoto'))tutupLb();else if(!$('#pengaturan').hidden)tutupPengaturan()}});
 $('#formPengguna').addEventListener('submit',function(e){
   e.preventDefault();var u=$('#pgUser').value.trim(),p=$('#pgPw').value,p2=$('#pgPw2').value;
   var m=!u?'Isi username.':cekPassword(p,p2);
