@@ -2021,7 +2021,7 @@ function unduhAkurasi(){
   });
   L.push([tot.n,rd(tot.sis),rd(tot.fis),rd(tot.min),pc(Math.abs(tot.min),tot.sis),rd(tot.plus),pc(tot.plus,tot.sis),rd(Math.abs(tot.min)+tot.plus),acc(tot,tot.sis)]);
   try{
-    var blob=new Blob(['\ufeff'+L.map(function(a){return a.map(csvSel).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    var blob=new Blob([L.map(function(a){return a.map(csvSel).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);
     a.download='akurasi-'+d.sesi.id+'.csv';document.body.appendChild(a);a.click();
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
