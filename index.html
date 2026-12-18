@@ -663,6 +663,7 @@ var EN_RE=[
 [/^Ubah password: (.+)$/,function(m){return 'Change password: '+m[1]}],
 [/^Dikenali lewat: (.+)$/,function(m){return 'Matched by: '+m[1].replace(/Kode aset/,'Asset code')}],
 [/^Dihitung (.+)$/,function(m){return 'Counted '+m[1]}],
+[/^Stok sistem (\S+)$/,'System stock $1'],
 [/^Sudah dihitung sesi ini:\s*(.*)$/,function(m){return 'Already counted this session: '+m[1]}],
 [/^Hitungan terakhir: (.+)$/,function(m){return 'Latest count: '+m[1]}],
 [/^\((\d+) entri\)$/,function(m){return '('+m[1]+(m[1]==='1'?' entry)':' entries)')}],
@@ -1709,7 +1710,7 @@ function renderHasil(list,scanned,title){
   box.innerHTML=(title?'<p class="hint">'+esc(title)+'</p>':'')+(list.total>list.length?'<p class="hint">Menampilkan '+list.length+' dari '+list.total+' barang. Ketik lebih spesifik untuk mempersempit.</p>':'')+'<div class="res">'+list.map(function(b){
     var d=D.dasar[b.id]||{};
     return '<button type="button" data-pick="'+esc(b.id)+'" data-scan="'+esc(scanned||'')+'"><div class="nm">'+esc(b.nama)+'</div>'+
-      '<div class="meta"><span class="mono">'+esc(b.id)+'</span><span>'+esc(b.kategori)+'</span><span>Dihitung '+fmt(d.fisik||0)+' '+esc(b.satuan)+'</span></div>'+
+      '<div class="meta"><span class="mono">'+esc(b.barcode1||b.id)+'</span><span>'+esc(b.kategori)+'</span><span>Dihitung '+fmt(d.fisik||0)+' '+esc(b.satuan)+'</span><span>Stok sistem '+fmt(b.stok==null?0:b.stok)+'</span></div>'+
       '</button>';
   }).join('')+'</div>';
 }
