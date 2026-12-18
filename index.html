@@ -465,6 +465,7 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
           <div style="display:flex;gap:8px;align-self:flex-end">
             <button class="btn ghost" id="btnHasilMuat" type="button"><i data-ic="refresh"></i>Muat ulang</button>
             <button class="btn ghost" id="btnHasilCsv" type="button"><i data-ic="download"></i>Unduh CSV</button>
+            <button class="btn ghost" id="btnGabung" type="button"><i data-ic="list"></i>Gabung sesi</button>
           </div>
         </div>
       </div>
@@ -554,7 +555,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Time stamp foto':'Photo time stamp','Tulisan di pojok kanan bawah foto bukti.':'Text at the bottom-right of proof photos.','Aktifkan time stamp':'Enable time stamp','Tanggal / Bulan / Tahun':'Day / Month / Year','Jam':'Time','Tersimpan.':'Saved.','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Gabung sesi':'Merge sessions','Lanjut unduh':'Continue to download','Pilih minimal 2 sesi.':'Select at least 2 sessions.','Menggabungkan…':'Merging…','Perlu minimal 2 sesi dengan jenis yang sama.':'Need at least 2 sessions of the same type.','Mencari di Stok_Toko…':'Searching Stok_Toko…','Tidak ditemukan di Stok_Toko.':'Not found in Stok_Toko.','Time stamp foto':'Photo time stamp','Tulisan di pojok kanan bawah foto bukti.':'Text at the bottom-right of proof photos.','Aktifkan time stamp':'Enable time stamp','Tanggal / Bulan / Tahun':'Day / Month / Year','Jam':'Time','Tersimpan.':'Saved.','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -758,7 +759,7 @@ function markNode(n){
   var rec=tNodes.get(n);if(rec)rec.split=true;
   var after=n.nextSibling,pos=0,frag=document.createDocumentFragment();
   segs.forEach(function(sg){
-    if(sg[0]>pos)frag.appendChild(document.createTextNode(v.slice(pos,sg[0])));
+    if(sg[0]>pos&&frag.hasChildNodes())frag.appendChild(document.createTextNode(v.slice(pos,sg[0])));
     var sp=document.createElement('span');sp.className='sheetname';sp.textContent=v.slice(sg[0],sg[1]);frag.appendChild(sp);
     pos=sg[1];
   });
@@ -1022,7 +1023,8 @@ function cari(q,semuaDept){
     res.push({b:b,s:s});
   });
   res.sort(function(a,b){return b.s-a.s});
-  return res.slice(0,20).map(function(x){return x.b});
+  var out=res.slice(0,200).map(function(x){return x.b});out.total=res.length;
+  return out;
 }
 
 /* ---------- foto ---------- */
@@ -1704,7 +1706,7 @@ function renderLangkah(){
 function renderHasil(list,scanned,title){
   var box=$('#hasil');
   if(!list.length){box.innerHTML='<p class="hint">Tidak ada barang yang cocok'+(D.cakupan?' di department '+esc(D.cakupan):'')+'.</p>';return}
-  box.innerHTML=(title?'<p class="hint">'+esc(title)+'</p>':'')+'<div class="res">'+list.map(function(b){
+  box.innerHTML=(title?'<p class="hint">'+esc(title)+'</p>':'')+(list.total>list.length?'<p class="hint">Menampilkan '+list.length+' dari '+list.total+' barang. Ketik lebih spesifik untuk mempersempit.</p>':'')+'<div class="res">'+list.map(function(b){
     var d=D.dasar[b.id]||{};
     return '<button type="button" data-pick="'+esc(b.id)+'" data-scan="'+esc(scanned||'')+'"><div class="nm">'+esc(b.nama)+'</div>'+
       '<div class="meta"><span class="mono">'+esc(b.id)+'</span><span>'+esc(b.kategori)+'</span><span>Dihitung '+fmt(d.fisik||0)+' '+esc(b.satuan)+'</span></div>'+
@@ -1974,11 +1976,11 @@ function csvSel(v){
   if(/^[=+\-@]/.test(s)&&isNaN(Number(s)))s="'"+s;
   return /[";\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
 }
-function pilihUnduh(){
-  var d=D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
+function pilihUnduh(dd){
+  var d=dd&&dd.rows?dd:D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
   var n=0,tot=0;d.rows.forEach(function(r){if(r.status==='Di luar cakupan')return;tot++;if(r.entri>0)n++});
   var m=document.createElement('div');m.className='modal';m.id='dlgUnduh';
-  m.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Unduh hasil"><div style="padding:16px 16px 4px"><b style="font-size:16px">Unduh hasil</b></div><div style="padding:8px 16px 16px;display:flex;flex-direction:column;gap:10px">'+
+  m.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Unduh hasil"><div style="padding:16px 16px 4px"><b style="font-size:16px">Unduh hasil'+(d.gabung?' gabungan ('+d.gabung+' sesi)':'')+'</b></div><div style="padding:8px 16px 16px;display:flex;flex-direction:column;gap:10px">'+
     '<button class="btn" type="button" data-u="scan" style="justify-content:flex-start;text-align:left;height:auto;padding:12px 14px;flex-direction:column;align-items:flex-start;gap:2px"><span style="display:flex;gap:8px;align-items:center">'+ic('download')+'<b>Hasil scan saja</b></span><small style="opacity:.9;font-weight:400">Hanya yang sudah dihitung ('+n+' baris)</small></button>'+
     '<button class="btn ghost" type="button" data-u="semua" style="justify-content:flex-start;text-align:left;height:auto;padding:12px 14px;flex-direction:column;align-items:flex-start;gap:2px"><span style="display:flex;gap:8px;align-items:center">'+ic('download')+'<b>Semua</b></span><small style="color:var(--ink2);font-weight:400">Termasuk yang belum dihitung ('+tot+' baris)</small></button>'+
     '<button class="btn ghost" type="button" data-u="akurasi" style="justify-content:flex-start;text-align:left;height:auto;padding:12px 14px;flex-direction:column;align-items:flex-start;gap:2px"><span style="display:flex;gap:8px;align-items:center">'+ic('download')+'<b>Tabel akurasi</b></span><small style="color:var(--ink2);font-weight:400">Rekap per kategori: sistem, fisik, selisih, akurasi.</small></button>'+
@@ -1988,13 +1990,72 @@ function pilihUnduh(){
     if(!b&&e.target!==m)return;
     var u=b?b.getAttribute('data-u'):'batal';
     m.remove();
-    if(u==='scan'||u==='semua')unduhCsv(u);else if(u==='akurasi')unduhAkurasi();
+    if(u==='scan'||u==='semua')unduhCsv(u,d);else if(u==='akurasi')unduhAkurasi(d);
   });
   document.body.appendChild(m);
   if(typeof terapkanBahasa==='function')terapkanBahasa(m);
 }
-function unduhAkurasi(){
-  var d=D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
+function gabungDash(list){
+  var by={},ord=[],rd=function(n){return Math.round(n*1000)/1000};
+  list.forEach(function(d){d.rows.forEach(function(r){
+    var x=by[r.id],fl=(r.fotos&&r.fotos.length)?r.fotos.slice():(r.foto?[{u:r.foto}]:[]);
+    if(!x){
+      x=by[r.id]=JSON.parse(JSON.stringify(r));x.fotos=fl;
+      x.kon=r.kon?{good:r.kon.good||0,broken:r.kon.broken||0,waste:r.kon.waste||0,lain:r.kon.lain||0}:null;
+      ord.push(r.id);return;
+    }
+    if(x.status==='Di luar cakupan'&&r.status!=='Di luar cakupan')x.status=r.status;
+    if(r.status==='Di luar cakupan')return;
+    if(x.stok==null&&r.stok!=null)x.stok=r.stok;
+    if(r.fisik!=null)x.fisik=(x.fisik||0)+r.fisik;
+    x.entri=(x.entri||0)+(r.entri||0);
+    if(r.foto)x.foto=r.foto;
+    x.fotos=x.fotos.concat(fl);
+    x.baru=x.baru||r.baru;x.luar=x.luar||r.luar;
+    if(r.kon){x.kon=x.kon||{good:0,broken:0,waste:0,lain:0};['good','broken','waste','lain'].forEach(function(k){x.kon[k]+=r.kon[k]||0})}
+    if(r.lokH){var a=(x.lokH?x.lokH.split(' | '):[]);r.lokH.split(' | ').forEach(function(l){if(l&&a.indexOf(l)<0)a.push(l)});x.lokH=a.join(' | ')}
+  })});
+  var rows=ord.map(function(id){
+    var x=by[id];
+    if(x.status==='Di luar cakupan')return x;
+    if(!(x.entri>0)){x.fisik=null;x.sel=null;x.status='Belum dihitung';return x}
+    x.fisik=rd(x.fisik||0);
+    if(x.stok==null){x.sel=null;x.status='Dihitung'}
+    else{x.sel=rd(x.fisik-x.stok);x.status=x.sel===0?'Sesuai':(x.sel>0?'Lebih':'Kurang')}
+    return x;
+  });
+  var ids=list.map(function(d){return d.sesi.id});
+  var s0=JSON.parse(JSON.stringify(list[0].sesi));s0.id='gabungan-'+ids.join('-');s0.nama='Gabungan '+ids.join(', ');
+  return {sesi:s0,rows:rows,gabung:ids.length};
+}
+function bukaGabung(){
+  var cur=(D.dash&&D.dash.sesi&&D.dash.sesi.jenis)||'barang';
+  var ls=semuaSesi().filter(function(s){return (s.jenis||'barang')===cur});
+  if(ls.length<2){toast('Perlu minimal 2 sesi dengan jenis yang sama.');return}
+  var m=document.createElement('div');m.className='modal';m.id='dlgUnduh';
+  m.innerHTML='<div class="sheet" role="dialog" aria-modal="true" aria-label="Gabung sesi"><div style="padding:16px 16px 4px"><b style="font-size:16px">Gabung sesi</b><p class="hint" style="margin:6px 0 0">Pilih minimal 2 sesi ('+(cur==='aset'?'Aset toko':'Barang dagang')+'). Hasilnya dijumlahkan per barang lalu diunduh sebagai 1 file.</p></div>'+
+    '<div style="padding:8px 16px 16px;display:flex;flex-direction:column;gap:8px;max-height:60vh;overflow:auto">'+
+    ls.map(function(s){return '<label class="chk"><input type="checkbox" data-gs="'+esc(s.id)+'"><span>'+esc(s.id+' · '+s.nama)+' <small>('+esc(s.status)+(s.tanggal?', '+esc(tglLabel(s.tanggal)):'')+')</small></span></label>'}).join('')+
+    '<p id="gsPesan" class="hint" style="margin:0" hidden></p>'+
+    '<button class="btn" type="button" data-g="ok">'+ic('download')+'Lanjut unduh</button><button class="btn ghost" type="button" data-g="batal">Batal</button></div></div>';
+  m.addEventListener('click',function(e){
+    var b=e.target.closest('[data-g]');
+    if(!b&&e.target!==m)return;
+    if(!b||b.getAttribute('data-g')==='batal'){m.remove();return}
+    var ids=Array.prototype.map.call(m.querySelectorAll('[data-gs]:checked'),function(c){return c.getAttribute('data-gs')}).sort(function(a,b){return nomorSesi({id:a})-nomorSesi({id:b})});
+    var p=$('#gsPesan');
+    if(ids.length<2){p.hidden=false;p.className='hint pesan-err';p.textContent='Pilih minimal 2 sesi.';return}
+    b.disabled=true;p.hidden=false;p.className='hint pesan-ok';p.textContent='Menggabungkan…';
+    var got=[];
+    ids.reduce(function(pr,id){return pr.then(function(){return rpc('dashboard',D.kode,id)}).then(function(r){got.push(r)})},D.q).then(function(){
+      m.remove();pilihUnduh(gabungDash(got));
+    },function(e){b.disabled=false;p.className='hint pesan-err';p.textContent=errText(e)});
+  });
+  document.body.appendChild(m);
+  if(typeof terapkanBahasa==='function')terapkanBahasa(m);
+}
+function unduhAkurasi(dd){
+  var d=dd||D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
   var g={},ord=[],ak=0,tak=0;
   d.rows.forEach(function(r){
     if(r.status==='Di luar cakupan'||!(r.entri>0))return;
@@ -2027,8 +2088,8 @@ function unduhAkurasi(){
     setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
   }catch(e){toast('Unduhan tidak didukung di halaman ini.')}
 }
-function unduhCsv(mode){
-  var d=D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
+function unduhCsv(mode,dd){
+  var d=dd||D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
   var aset=d.sesi.jenis==='aset';
   var head=aset?['Kode_Aset','Nama_Aset','Kategori','Lokasi','Batch_Number','Jumlah_Sistem','Jumlah_Fisik','Selisih','Status','Aset_Baru','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya','Merek','Model','No_Seri','Lokasi_Opname']:['Barcode_1','Nama_Barang','Department','Satuan','Stok_Sistem','Stok_Fisik','Selisih','Status','Produk_Baru','Di_Luar_Stok','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya','Lokasi_Opname'];
   var lines=[head.map(trx).join(';')];
@@ -2179,7 +2240,35 @@ function cekCari(){
   if(!D.barangSiap){toast('Daftar barang masih dimuat. Tunggu sebentar.');return}
   cekTemukan(v,true);
 }
+function cekCariStok(v){
+  var tok=D.cekTok=(D.cekTok||0)+1;
+  $('#cekDetail').innerHTML='';
+  $('#cekHasil').innerHTML='<p class="hint">Mencari di Stok_Toko…</p>';
+  D.q.then(function(){return rpc('cariStok',D.kode,{q:v})}).then(function(r){
+    if(tok!==D.cekTok)return;
+    if(!r.ada){
+      var items=[],seen={};
+      lookup(v).forEach(function(h){if(!seen[h.item.id]){seen[h.item.id]=1;items.push(h.item)}});
+      renderCekHasil(items.length?items:cari(v,true),'Sheet Stok_Toko tidak ada. Hasil dari master:');return;
+    }
+    D.cekList=r.hasil;
+    if(!r.hasil.length){$('#cekHasil').innerHTML='<p class="hint">Tidak ditemukan di Stok_Toko.</p>';return}
+    if(r.hasil.length===1){cekPilihStok(0);return}
+    $('#cekHasil').innerHTML='<p class="hint">'+(r.total>r.hasil.length?'Menampilkan '+r.hasil.length+' dari '+r.total+'. Ketik lebih spesifik untuk mempersempit.':'Ditemukan '+r.total+' barang di Stok_Toko. Pilih satu:')+'</p><div class="res">'+r.hasil.map(function(b,i){
+      return '<button type="button" data-cekstok="'+i+'"><div class="nm">'+esc(b.nama||b.kode)+'</div><div class="meta"><span class="mono">'+esc(b.kode)+'</span><span>Stok sistem: '+fmt(b.stok)+'</span></div></button>';
+    }).join('')+'</div>';
+  },function(e){
+    if(tok!==D.cekTok)return;
+    $('#cekHasil').innerHTML='<p class="hint err">'+esc(errText(e))+'</p>';
+  });
+}
+function cekPilihStok(i){
+  var h=(D.cekList||[])[i];if(!h)return;
+  var m=D.byId[h.id]||{};
+  cekPilih({id:h.id||'',stokKey:h.kode,nama:h.nama||m.nama||h.kode,kategori:m.kategori||'',satuan:m.satuan||'',barcode1:m.barcode1||h.kode,barcode2:m.barcode2||''});
+}
 function cekTemukan(v,boleh){
+  if(boleh&&D.jenisAktif!=='aset'){cekCariStok(v);return true}
   var items=[],seen={};
   lookup(v).forEach(function(h){if(!seen[h.item.id]){seen[h.item.id]=1;items.push(h.item)}});
   if(items.length===1){cekPilih(items[0]);return true}
@@ -2193,7 +2282,7 @@ function cekPilih(item){
   var tok=D.cekTok=(D.cekTok||0)+1;
   $('#cekHasil').innerHTML='';
   $('#cekDetail').innerHTML='<div class="card hint">Memuat stok…</div>';
-  rpc('cekStok',D.kode,item.id).then(function(r){
+  rpc('cekStok',D.kode,{id:item.id,key:item.stokKey||''}).then(function(r){
     if(tok!==D.cekTok)return;
     renderCek(item,r);
   },function(e){
@@ -2603,8 +2692,9 @@ document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('ar
 if(LANG==='en')tTree(document.body);
 markTree(document.body);
 i18nStart();
-$('#btnCsv').addEventListener('click',pilihUnduh);
-$('#btnHasilCsv').addEventListener('click',pilihUnduh);
+$('#btnCsv').addEventListener('click',function(){pilihUnduh()});
+$('#btnHasilCsv').addEventListener('click',function(){pilihUnduh()});
+$('#btnGabung').addEventListener('click',bukaGabung);
 $('#btnHasilMuat').addEventListener('click',function(){D.q.then(loadDash)});
 $('#hasilSesi').addEventListener('change',function(e){D.dashId=e.target.value;lsSet('cc_dash',D.dashId);$('#dashSesi').value=D.dashId;selarasJenis();D.q.then(loadDash)});
 $('#formSesi').addEventListener('submit',function(e){e.preventDefault();buatSesi()});
@@ -2662,6 +2752,8 @@ document.addEventListener('click',function(e){
   var g=e.target.closest('[data-goto]');if(g){setTab(g.dataset.goto);return}
   var a=e.target.closest('[data-act]');if(a){aksiSesi(a.dataset.act,a.dataset.id);return}
   var f=e.target.closest('#fDash button');if(f){D.fr=f.dataset.f;renderDashTabel();return}
+  var ck=e.target.closest('[data-cekstok]');
+  if(ck){cekPilihStok(Number(ck.dataset.cekstok));return}
   var cp=e.target.closest('[data-cekpick]');
   if(cp){var ci=D.byId[cp.dataset.cekpick];if(ci)cekPilih(ci);return}
   var p=e.target.closest('[data-pick]');
