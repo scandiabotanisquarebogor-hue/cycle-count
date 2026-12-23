@@ -378,7 +378,7 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
           <label class="f" style="flex:1 1 260px"><span><i data-ic="chart"></i>Lihat hasil sesi</span><select id="dashSesi" aria-label="Pilih sesi untuk dashboard"></select></label>
           <div style="display:flex;gap:8px;align-self:flex-end">
             <button class="btn ghost" id="btnDashMuat" type="button"><i data-ic="refresh"></i>Muat ulang</button>
-            <button class="btn ghost" id="btnCsv" type="button"><i data-ic="download"></i>Unduh CSV</button>
+            <button class="btn ghost" id="btnCsv" type="button"><i data-ic="download"></i>Unduh Excel</button>
           </div>
         </div>
       </div>
@@ -470,7 +470,7 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
           <label class="f" style="flex:1 1 260px"><span><i data-ic="list"></i>Hasil per barang, sesi</span><select id="hasilSesi" aria-label="Pilih sesi untuk hasil per barang"></select></label>
           <div style="display:flex;gap:8px;align-self:flex-end">
             <button class="btn ghost" id="btnHasilMuat" type="button"><i data-ic="refresh"></i>Muat ulang</button>
-            <button class="btn ghost" id="btnHasilCsv" type="button"><i data-ic="download"></i>Unduh CSV</button>
+            <button class="btn ghost" id="btnHasilCsv" type="button"><i data-ic="download"></i>Unduh Excel</button>
             <button class="btn ghost" id="btnGabung" type="button"><i data-ic="list"></i>Gabung sesi</button>
           </div>
         </div>
@@ -563,7 +563,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Urutkan':'Sort','Urutan awal':'Original order','Selisih: terendah ke tertinggi':'Variance: lowest to highest','Selisih: tertinggi ke terendah':'Variance: highest to lowest','Ganti foto:':'Change photo:','Kamera':'Camera','Galeri':'Gallery','(kosong)':'(empty)','Jumlah':'Qty','Lokasi':'Location','Gabung sesi':'Merge sessions','Lanjut unduh':'Continue to download','Pilih minimal 2 sesi.':'Select at least 2 sessions.','Menggabungkan…':'Merging…','Perlu minimal 2 sesi dengan jenis yang sama.':'Need at least 2 sessions of the same type.','Mencari di Stok_Toko…':'Searching Stok_Toko…','Tidak ditemukan di Stok_Toko.':'Not found in Stok_Toko.','Time stamp foto':'Photo time stamp','Tulisan di pojok kanan bawah foto bukti.':'Text at the bottom-right of proof photos.','Aktifkan time stamp':'Enable time stamp','Tanggal / Bulan / Tahun':'Day / Month / Year','Jam':'Time','Tersimpan.':'Saved.','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh Excel':'Download Excel','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Urutkan':'Sort','Urutan awal':'Original order','Selisih: terendah ke tertinggi':'Variance: lowest to highest','Selisih: tertinggi ke terendah':'Variance: highest to lowest','Ganti foto:':'Change photo:','Kamera':'Camera','Galeri':'Gallery','(kosong)':'(empty)','Jumlah':'Qty','Lokasi':'Location','Gabung sesi':'Merge sessions','Lanjut unduh':'Continue to download','Pilih minimal 2 sesi.':'Select at least 2 sessions.','Menggabungkan…':'Merging…','Perlu minimal 2 sesi dengan jenis yang sama.':'Need at least 2 sessions of the same type.','Mencari di Stok_Toko…':'Searching Stok_Toko…','Tidak ditemukan di Stok_Toko.':'Not found in Stok_Toko.','Time stamp foto':'Photo time stamp','Tulisan di pojok kanan bawah foto bukti.':'Text at the bottom-right of proof photos.','Aktifkan time stamp':'Enable time stamp','Tanggal / Bulan / Tahun':'Day / Month / Year','Jam':'Time','Tersimpan.':'Saved.','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -2004,6 +2004,63 @@ function renderDashTabel(){
         '<td class="n"><b>'+sgn(r.sel)+'</b></td></tr>';
     }).join('')+'</tbody></table></div>'+(tot>500?'<p class="hint">Menampilkan 500 dari '+tot+' barang. Gunakan filter atau pencarian.</p>':''):'<p class="hint">Tidak ada data untuk filter ini.</p>';
 }
+/* ---------- penulis Excel (.xlsx) tanpa pustaka luar ---------- */
+var CRC_T=null;
+function crc32(u8){
+  if(!CRC_T){CRC_T=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?(0xEDB88320^(c>>>1)):(c>>>1);CRC_T[n]=c>>>0}}
+  var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=CRC_T[(c^u8[i])&255]^(c>>>8);
+  return (c^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  var enc=new TextEncoder(),parts=[],cd=[],off=0;
+  function u16(v){return [v&255,(v>>>8)&255]}
+  function u32(v){return [v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255]}
+  files.forEach(function(f){
+    var nm=enc.encode(f.n),data=enc.encode(f.d),crc=crc32(data);
+    var lh=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(nm.length),u16(0));
+    parts.push(new Uint8Array(lh),nm,data);
+    cd.push([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(crc),u32(data.length),u32(data.length),u16(nm.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off)),nm);
+    off+=lh.length+nm.length+data.length;
+  });
+  var cdLen=0,cdParts=[];
+  cd.forEach(function(x){var u=x instanceof Uint8Array?x:new Uint8Array(x);cdParts.push(u);cdLen+=u.length});
+  var end=new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0)));
+  return new Blob(parts.concat(cdParts,[end]),{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function xmlEsc(v){return String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function kolHuruf(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+function buatXlsx(rows,namaSheet,hdr){
+  var lebar=[],xr=rows.map(function(r,ri){
+    var cs='';
+    r.forEach(function(v,ci){
+      if(v===''||v==null)return;
+      var ref=kolHuruf(ci)+(ri+1),hd=hdr.indexOf(ri)>=0,len;
+      if(v&&typeof v==='object'&&v.p!=null){cs+='<c r="'+ref+'" s="2"><v>'+v.p+'</v></c>';len=7}
+      else if(typeof v==='number'&&isFinite(v)){cs+='<c r="'+ref+'"'+(hd?' s="1"':'')+'><v>'+v+'</v></c>';len=String(v).length}
+      else{var t=String(v);cs+='<c r="'+ref+'" t="inlineStr"'+(hd?' s="1"':'')+'><is><t xml:space="preserve">'+xmlEsc(t)+'</t></is></c>';len=t.length}
+      if(!(lebar[ci]>len))lebar[ci]=len;
+    });
+    return '<row r="'+(ri+1)+'">'+cs+'</row>';
+  }).join('');
+  var cols='<cols>'+lebar.map(function(w,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(50,Math.max(9,(w||8)+2))+'" customWidth="1"/>'}).join('')+'</cols>';
+  var nm=xmlEsc(String(namaSheet||'Hasil').slice(0,31));
+  return zipStore([
+    {n:'[Content_Types].xml',d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+    {n:'_rels/.rels',d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+    {n:'xl/workbook.xml',d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="'+nm+'" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+    {n:'xl/_rels/workbook.xml.rels',d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+    {n:'xl/styles.xml',d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFD9B8"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'},
+    {n:'xl/worksheets/sheet1.xml',d:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+cols+'<sheetData>'+xr+'</sheetData></worksheet>'}
+  ]);
+}
+function saveXlsx(rows,nama,sheet,hdr){
+  try{
+    var blob=buatXlsx(rows,sheet,hdr);
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=nama;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+  }catch(e){toast('Unduhan tidak didukung di halaman ini.')}
+}
 function csvSel(v){
   var s=String(v==null?'':v);
   if(/^[=+\-@]/.test(s)&&isNaN(Number(s)))s="'"+s;
@@ -2101,12 +2158,12 @@ function unduhAkurasi(dd){
   });
   ord.sort();
   var rd=function(n){return Math.round(n*1000)/1000};
-  var pc=function(n,m){return m>0?(n/m*100).toFixed(2)+'%':'0.00%'};
-  var acc=function(x,sis){var t=Math.abs(x.min)+x.plus;return sis>0?Math.max(0,(1-t/sis)*100).toFixed(2)+'%':(t===0?'100.00%':'0.00%')};
+  var pc=function(n,m){return {p:m>0?n/m:0}};
+  var acc=function(x,sis){var t=Math.abs(x.min)+x.plus;return {p:sis>0?Math.max(0,1-t/sis):(t===0?1:0)}};
   var tot={n:'TOTAL',sis:0,fis:0,min:0,plus:0};
   var L=[];
   L.push(['','','','','','Akurat (SKU)','Tidak Akurat (SKU)','Total (SKU)','Akurasi (SKU) %'].map(trx));
-  L.push(['','','','','',ak,tak,ak+tak,(ak+tak)>0?(ak/(ak+tak)*100).toFixed(2)+'%':'0.00%']);
+  L.push(['','','','','',ak,tak,ak+tak,{p:(ak+tak)>0?ak/(ak+tak):0}]);
   L.push([]);
   L.push(['Kategori Name','Sistem','Fisik','Selisih Minus','Minus %','Selisih Plus','Plus %','Total','Akurasi %'].map(trx));
   ord.forEach(function(k){
@@ -2114,31 +2171,21 @@ function unduhAkurasi(dd){
     L.push([x.n,rd(x.sis),rd(x.fis),rd(x.min),pc(Math.abs(x.min),x.sis),rd(x.plus),pc(x.plus,x.sis),rd(Math.abs(x.min)+x.plus),acc(x,x.sis)]);
   });
   L.push([tot.n,rd(tot.sis),rd(tot.fis),rd(tot.min),pc(Math.abs(tot.min),tot.sis),rd(tot.plus),pc(tot.plus,tot.sis),rd(Math.abs(tot.min)+tot.plus),acc(tot,tot.sis)]);
-  try{
-    var blob=new Blob([L.map(function(a){return a.map(csvSel).join(';')}).join('\r\n')],{type:'text/csv;charset=utf-8'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='akurasi-'+d.sesi.id+'.csv';document.body.appendChild(a);a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
-  }catch(e){toast('Unduhan tidak didukung di halaman ini.')}
+  saveXlsx(L,'akurasi-'+d.sesi.id+'.xlsx','Akurasi',[0,3]);
 }
 function unduhCsv(mode,dd){
   var d=dd||D.dash;if(!d){toast('Belum ada data untuk diunduh.');return}
   var aset=d.sesi.jenis==='aset';
   var head=aset?['Kode_Aset','Nama_Aset','Kategori','Lokasi','Batch_Number','Jumlah_Sistem','Jumlah_Fisik','Selisih','Status','Aset_Baru','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya','Merek','Model','No_Seri','Lokasi_Opname']:['Barcode_1','Nama_Barang','Department','Satuan','Stok_Sistem','Stok_Fisik','Selisih','Status','Produk_Baru','Di_Luar_Stok','Jumlah_Entri','Foto_URL','Qty_Good','Qty_Broken','Qty_Waste','Qty_Lainnya','Lokasi_Opname'];
-  var lines=[head.map(trx).join(';')];
+  var lines=[head.map(trx)];
   d.rows.forEach(function(r){
     if(r.status==='Di luar cakupan')return;
     if(mode==='scan'&&!(r.entri>0))return;
-    if(aset){lines.push([r.id,r.nama,r.kategori,r.lok||'',r.batch||'',r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:'',r.merek||'',r.model||'',r.seri||'',r.lokH||''].map(csvSel).join(';'));return}
+    if(aset){lines.push([r.id,r.nama,r.kategori,r.lok||'',r.batch||'',r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:'',r.merek||'',r.model||'',r.seri||'',r.lokH||'']);return}
     var bi=D.byId[r.id]||{};
-    lines.push([bi.barcode1||r.id,r.nama,r.kategori,r.satuan,r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.luar?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:'',r.lokH||''].map(csvSel).join(';'));
+    lines.push([bi.barcode1||r.id,r.nama,r.kategori,r.satuan,r.stok==null?'':r.stok,r.fisik==null?'':r.fisik,r.sel==null?'':r.sel,trx(r.status),r.baru?trx('Ya'):'',r.luar?trx('Ya'):'',r.entri,r.foto,r.kon?r.kon.good:'',r.kon?r.kon.broken:'',r.kon?r.kon.waste:'',r.kon?r.kon.lain:'',r.lokH||'']);
   });
-  try{
-    var blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
-    a.download='hasil-'+d.sesi.id+(mode==='scan'?'-scan':'-semua')+'.csv';document.body.appendChild(a);a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
-  }catch(e){toast('Unduhan tidak didukung di halaman ini.')}
+  saveXlsx(lines,'hasil-'+d.sesi.id+(mode==='scan'?'-scan':'-semua')+'.xlsx','Hasil',[0]);
 }
 
 
