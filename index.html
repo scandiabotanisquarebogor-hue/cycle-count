@@ -108,6 +108,12 @@ body.auth .authcard{margin-top:min(12vh,110px)}
 .lacts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .hint.pesan-err{color:var(--bad,#c0392b);font-weight:600}
 .hint.pesan-ok{color:var(--accent);font-weight:600}
+.uform{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:220px}
+.uform label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.uform select{max-width:170px;min-height:38px}
+.ufoto{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.uthumb{width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.uakt{display:flex;gap:6px}
 .qedit{width:84px!important;min-height:38px!important;padding:6px 8px!important;text-align:right}
 .brand{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
 h1{margin:0;font-size:24px;letter-spacing:.05em;line-height:1.1}
@@ -537,6 +543,8 @@ a.lnk .ic,button.lnk .ic{width:15px;height:15px}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <input type="file" id="buktiFoto" accept="image/*" capture="environment" hidden>
 <input type="file" id="buktiGaleri" accept="image/*" hidden>
+<input type="file" id="ubahFoto" accept="image/*" capture="environment" hidden>
+<input type="file" id="ubahGaleri" accept="image/*" hidden>
 <input type="file" id="bacaFoto" accept="image/*" capture="environment" hidden>
 <div id="fotoTmp" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -555,7 +563,7 @@ var EN={
 'Belum punya akun? Daftar':"Don't have an account? Sign up",'Sudah punya akun? Masuk':'Already have an account? Log in',
 'Belum ada akun. Akun pertama yang Anda buat otomatis menjadi Admin.':'No accounts yet. The first account you create automatically becomes Admin.',
 'Buat akun baru. Kode akses diberikan oleh Admin.':'Create a new account. The access code is provided by the Admin.','Masuk dengan akun Anda.':'Log in with your account.',
-'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Gabung sesi':'Merge sessions','Lanjut unduh':'Continue to download','Pilih minimal 2 sesi.':'Select at least 2 sessions.','Menggabungkan…':'Merging…','Perlu minimal 2 sesi dengan jenis yang sama.':'Need at least 2 sessions of the same type.','Mencari di Stok_Toko…':'Searching Stok_Toko…','Tidak ditemukan di Stok_Toko.':'Not found in Stok_Toko.','Time stamp foto':'Photo time stamp','Tulisan di pojok kanan bawah foto bukti.':'Text at the bottom-right of proof photos.','Aktifkan time stamp':'Enable time stamp','Tanggal / Bulan / Tahun':'Day / Month / Year','Jam':'Time','Tersimpan.':'Saved.','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
+'Lihat hasil sesi':'View session results','Pilih sesi untuk dashboard':'Select session for dashboard','Muat ulang':'Reload','Unduh CSV':'Download CSV','Data sesi belum bisa diperbarui. Memakai data tersimpan.':'Session data could not be refreshed. Using saved data.','Hasil belum bisa diperbarui. Memakai data tersimpan.':'Results could not be refreshed. Using saved data.','Keluar dari aplikasi?':'Leave the app?','Data yang sudah disimpan tidak hilang. Anda bisa masuk lagi kapan saja.':'Saved data is not lost. You can come back any time.','Tetap di sini':'Stay here','Memuat foto…':'Loading photo…','Urutkan':'Sort','Urutan awal':'Original order','Qty fisik: terendah ke tertinggi':'Physical qty: lowest to highest','Qty fisik: tertinggi ke terendah':'Physical qty: highest to lowest','Ganti foto:':'Change photo:','Kamera':'Camera','Galeri':'Gallery','(kosong)':'(empty)','Jumlah':'Qty','Lokasi':'Location','Gabung sesi':'Merge sessions','Lanjut unduh':'Continue to download','Pilih minimal 2 sesi.':'Select at least 2 sessions.','Menggabungkan…':'Merging…','Perlu minimal 2 sesi dengan jenis yang sama.':'Need at least 2 sessions of the same type.','Mencari di Stok_Toko…':'Searching Stok_Toko…','Tidak ditemukan di Stok_Toko.':'Not found in Stok_Toko.','Time stamp foto':'Photo time stamp','Tulisan di pojok kanan bawah foto bukti.':'Text at the bottom-right of proof photos.','Aktifkan time stamp':'Enable time stamp','Tanggal / Bulan / Tahun':'Day / Month / Year','Jam':'Time','Tersimpan.':'Saved.','Tabel akurasi':'Accuracy table','Rekap per kategori: sistem, fisik, selisih, akurasi.':'Per-category summary: system, physical, variance, accuracy.','Daftar lokasi':'Location list','Nama lokasi baru':'New location name','Tambah':'Add','Belum ada lokasi.':'No locations yet.','Menyimpan…':'Saving…','Lokasi ditambahkan.':'Location added.','Lokasi dihapus.':'Location removed.','Lokasi sudah ada.':'Location already exists.','Ketik nama lokasi.':'Enter a location name.','Pilihan lokasi di menu Hitung. Pilihan "Lainnya" selalu ada.':'Location choices in the Count tab. "Other" is always available.','"Lainnya" sudah ada otomatis.':'"Other" is always included.','Sebelumnya':'Previous','Berikutnya':'Next','Tutup':'Close','Tekan tombol back sekali lagi untuk keluar.':'Press back once more to leave.','Keluar':'Leave','Unduh hasil':'Download results','Hasil scan saja':'Scan results only','Semua':'All',
 'Buat sesi baru':'Create new session','Nama sesi':'Session name','Contoh: Stock Opname Showroom November':'Example: Showroom Stock Opname November','Tanggal':'Date',
 'Cakupan department':'Department scope','Buat sesi':'Create session','Sesi baru langsung berstatus Berjalan dan bisa dipakai di tab Hitung.':'A new session starts as In progress and can be used in the Count tab.',
 'Belum ada sesi yang berjalan':'No session in progress','Buat sesi dulu di tab Sesi, lalu kembali ke sini untuk mulai menghitung.':'Create a session in the Sessions tab first, then come back here to start counting.',
@@ -1045,7 +1053,7 @@ function stempelFoto(cx,w,h){
   var tgl=m?(m[3]+' '+BL[+m[2]-1]+' '+m[1]):(p2(n.getDate())+' '+BL[n.getMonth()]+' '+n.getFullYear());
   var jam=p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(n.getSeconds());
   var baris=[];
-  if(STP.lokasi){var lk=lokasiVal().replace(/^Lainnya:\s*/,'');if(lk)baris.push(lk)}
+  if(STP.lokasi){var lk=(D.stLok!=null?D.stLok:lokasiVal()).replace(/^Lainnya:\s*/,'');if(lk)baris.push(lk)}
   var wk=[STP.tanggal?tgl:'',STP.jam?jam:''].filter(Boolean).join('  ');
   if(wk)baris.push(wk);
   if(!baris.length)return;
@@ -1281,11 +1289,19 @@ function simpanUbah(i){
   var e=D.log[i];if(!e||!e.serverId||e.simpan)return;
   var q=parseQty(e.editVal);
   if(!(q>0)){toast('Isi jumlah dengan angka lebih dari 0. Untuk membuang hitungan, pakai Hapus.');return}
-  if(q===e.qty){e.edit=false;renderLog();return}
-  var lama=e.qty;e.simpan=true;renderLog();
-  D.q=D.q.then(function(){return rpc('ubahHitungan',D.kode,{idSesi:e.idSesi,idHitungan:e.serverId,jumlah:q})}).then(function(){
-    e.qty=q;var d=D.dasar[e.itemId];if(d)d.fisik=r3((d.fisik||0)-lama+q);
-    e.edit=false;e.simpan=false;D.lastOk=new Date();toast('Jumlah diubah dari '+fmt(lama)+' menjadi '+fmt(q)+'.');
+  var lama=e.qty,ubahQ=q!==lama,lokLama=e.lokasi||'',ubahL=(e.editLok||'')!==lokLama,foto=e.editFoto||'';
+  if(!ubahQ&&!ubahL&&!foto){e.edit=false;renderLog();return}
+  var p={idSesi:e.idSesi,idHitungan:e.serverId};
+  if(ubahQ)p.jumlah=q;
+  if(ubahL)p.lokasi=e.editLok||'';
+  if(foto)p.foto=foto.replace(/^data:image\/jpeg;base64,/,'');
+  e.simpan=true;renderLog();
+  D.q=D.q.then(function(){return rpc('ubahHitungan',D.kode,p)}).then(function(){
+    var m=[];
+    if(ubahQ){e.qty=q;var d=D.dasar[e.itemId];if(d)d.fisik=r3((d.fisik||0)-lama+q);m.push('jumlah '+fmt(lama)+' menjadi '+fmt(q))}
+    if(ubahL){e.lokasi=e.editLok||'';m.push('lokasi')}
+    if(foto)m.push('foto');
+    e.edit=false;e.simpan=false;e.editFoto='';D.lastOk=new Date();toast('Diubah: '+m.join(', ')+'.');
   },function(er){e.simpan=false;toast('Gagal mengubah: '+errText(er))}).then(renderAll);
 }
 function hapusEntri(i){
@@ -1741,7 +1757,13 @@ function renderLog(){
     else if(e.hapus)aksi='<span class="chip c-wait">Menghapus…</span>';
     else if(e.st==='ok'&&e.serverId){
       if(e.simpan)aksi='<span class="chip c-wait">Menyimpan…</span>';
-      else if(e.edit)aksi='<input class="qedit" type="text" inputmode="decimal" autocomplete="off" aria-label="Jumlah baru" data-editqty="'+i+'" value="'+esc(e.editVal)+'"><button class="btn sm" data-simpanubah="'+i+'" type="button">'+ic('check')+'Simpan</button><button class="btn ghost sm" data-batalubah="'+i+'" type="button">Batal</button>';
+      else if(e.edit){
+        var lopt=(D.lokDaftar||[]).slice();if(e.editLok&&lopt.indexOf(e.editLok)<0)lopt.unshift(e.editLok);
+        aksi='<div class="uform"><label>Jumlah<input class="qedit" type="text" inputmode="decimal" autocomplete="off" aria-label="Jumlah baru" data-editqty="'+i+'" value="'+esc(e.editVal)+'"></label>'+
+          '<label>Lokasi<select data-editlok="'+i+'" aria-label="Lokasi baru"><option value="">(kosong)</option>'+lopt.map(function(x){return '<option value="'+esc(x)+'"'+(x===e.editLok?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label>'+
+          '<div class="ufoto"><span class="hint" style="margin:0">Ganti foto:</span><button class="btn ghost sm" data-ubahfoto="'+i+'" type="button">'+ic('camera')+'Kamera</button><button class="btn ghost sm" data-ubahgal="'+i+'" type="button">'+ic('image')+'Galeri</button>'+(e.editFoto?'<img class="uthumb" alt="Foto baru" src="'+e.editFoto+'">':'')+'</div>'+
+          '<div class="uakt"><button class="btn sm" data-simpanubah="'+i+'" type="button">'+ic('check')+'Simpan</button><button class="btn ghost sm" data-batalubah="'+i+'" type="button">Batal</button></div></div>';
+      }
       else if(e.konf)aksi='<span class="hint" style="margin:0">'+(e.kind==='baru'?'Hapus produk baru ini?':'Hapus hitungan ini?')+'</span><button class="btn danger sm" data-yahapus="'+i+'" type="button">Ya, hapus</button><button class="btn ghost sm" data-tidak="'+i+'" type="button">Tidak</button>';
       else aksi='<button class="btn ghost sm" data-ubah="'+i+'" type="button">'+ic('edit')+'Ubah</button><button class="btn ghost sm" data-hapus="'+i+'" type="button">'+ic('trash')+'Hapus</button>';
     }
@@ -1936,7 +1958,9 @@ function renderHasilTab(){
     '<div class="card"><div class="toolbar"><h2 style="margin:0">'+ic('list')+'Hasil per barang</h2><input id="dCari" type="text" placeholder="Cari nama, ID, atau barcode…" aria-label="Cari di hasil" value="'+esc(D.cariDash)+'"></div>'+
     '<div class="seg" id="fDash" role="group" aria-label="Filter hasil" style="margin-top:10px">'+
     [['semua','Semua'],['selisih','Selisih'],['Belum dihitung','Belum'],['Sesuai','Sesuai'],['baru','Baru']].concat(s.jenis==='aset'?[]:[['luar','Di luar stok']]).map(function(f){return '<button data-f="'+f[0]+'" aria-pressed="'+(D.fr===f[0])+'">'+f[1]+'</button>'}).join('')+'</div>'+
+    '<label class="f" style="margin-top:10px"><span><i data-ic="chart"></i>Urutkan</span><select id="dUrut" aria-label="Urutkan hasil"><option value="">Urutan awal</option><option value="asc">Qty fisik: terendah ke tertinggi</option><option value="desc">Qty fisik: tertinggi ke terendah</option></select></label>'+
     '<div id="dTabel"></div></div>';
+  if($('#dUrut'))$('#dUrut').value=D.urut||'';
   renderDashTabel();
 }
 function konChips(k){
@@ -1960,7 +1984,15 @@ function renderDashTabel(){
     }
     return true;
   });
-  if(D.fr==='selisih')f.sort(function(a,b){return Math.abs(b.sel)-Math.abs(a.sel)});
+  if(D.urut==='asc'||D.urut==='desc'){
+    var dir=D.urut==='asc'?1:-1;
+    f.sort(function(a,b){
+      var x=a.fisik,y=b.fisik;
+      if(x==null&&y==null)return 0;
+      if(x==null)return 1;if(y==null)return -1;
+      return (x-y)*dir;
+    });
+  }else if(D.fr==='selisih')f.sort(function(a,b){return Math.abs(b.sel)-Math.abs(a.sel)});
   var tot=f.length;f=f.slice(0,500);
   document.querySelectorAll('#fDash button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===D.fr))});
   $('#dTabel').innerHTML=f.length?'<div class="tw"><table><thead><tr><th>Barang</th><th class="n">Sistem</th><th class="n">Fisik</th><th class="n">Selisih</th></tr></thead><tbody>'+
@@ -2739,12 +2771,24 @@ $('#bacaFoto').addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0];e.target.value='';
   if(f)bacaDariFoto(f);
 });
+['#ubahFoto','#ubahGaleri'].forEach(function(q){$(q).addEventListener('change',function(e){
+  var f=e.target.files&&e.target.files[0];e.target.value='';
+  var en=D.log[D.ubahIdx];
+  if(!f||!en)return;
+  toast('Memproses foto…');
+  kecilkanFoto(f).then(function(u){D.stLok=null;en.editFoto=u;renderLog()},function(er){D.stLok=null;toast(errText(er))});
+})});
 ['#buktiFoto','#buktiGaleri'].forEach(function(q){$(q).addEventListener('change',function(e){
   var f=e.target.files&&e.target.files[0];e.target.value='';
   if(!f)return;
   toast('Memproses foto…');
   kecilkanFoto(f).then(setFoto,function(er){toast(errText(er))});
 })});
+document.addEventListener('change',function(e){
+  var l=e.target.closest&&e.target.closest('[data-editlok]');
+  if(l){var en=D.log[Number(l.dataset.editlok)];if(en)en.editLok=l.value}
+  if(e.target.id==='dUrut'){D.urut=e.target.value;renderDashTabel()}
+});
 document.addEventListener('input',function(e){
   if(e.target.id==='dCari'){D.cariDash=e.target.value;renderDashTabel()}
 });
@@ -2761,8 +2805,10 @@ document.addEventListener('click',function(e){
   if(p){var it=D.byId[p.dataset.pick];if(it){D.dariKamera=false;pilih(it,'Pencarian',p.dataset.scan||'')}return}
   var u=e.target.closest('[data-ulang]');
   if(u){var en=D.log[Number(u.dataset.ulang)];if(en&&en.st==='err')kirim(en);return}
+  var uf=e.target.closest('[data-ubahfoto],[data-ubahgal]');
+  if(uf){D.ubahIdx=Number(uf.dataset.ubahfoto!==undefined?uf.dataset.ubahfoto:uf.dataset.ubahgal);var en0=D.log[D.ubahIdx];D.stLok=en0?(en0.editLok||''):null;$(uf.dataset.ubahfoto!==undefined?'#ubahFoto':'#ubahGaleri').click();return}
   var ub=e.target.closest('[data-ubah]');
-  if(ub){var h0=D.log[Number(ub.dataset.ubah)];if(h0){D.log.forEach(function(x){x.konf=false;x.edit=false});h0.edit=true;h0.editVal=String(h0.qty).replace('.',',');renderLog();var q=document.querySelector('[data-editqty]');if(q){q.focus();q.select()}}return}
+  if(ub){var h0=D.log[Number(ub.dataset.ubah)];if(h0){D.log.forEach(function(x){x.konf=false;x.edit=false});h0.edit=true;h0.editVal=String(h0.qty).replace('.',',');h0.editLok=h0.lokasi||'';h0.editFoto='';renderLog();var q=document.querySelector('[data-editqty]');if(q){q.focus();q.select()}}return}
   var sb=e.target.closest('[data-simpanubah]');
   if(sb){simpanUbah(Number(sb.dataset.simpanubah));return}
   var bb=e.target.closest('[data-batalubah]');
